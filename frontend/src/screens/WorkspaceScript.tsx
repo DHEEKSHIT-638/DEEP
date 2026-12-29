@@ -292,6 +292,9 @@ export interface AnswerScriptProps {
   zoom?: number;
   rotation?: number;
   currentPage?: number;
+  blankPages?: number[];
+  roughWorkPages?: number[];
+  onToggleBlankPage?: (pageNum: number) => void;
 }
 
 export const AnswerScript: React.FC<AnswerScriptProps> = ({
@@ -302,6 +305,9 @@ export const AnswerScript: React.FC<AnswerScriptProps> = ({
   tool,
   zoom = 100,
   rotation = 0,
+  blankPages = [14, 15, 16, 17],
+  roughWorkPages = [18],
+  onToggleBlankPage,
 }) => {
   const [selectedNoteId, setSelectedNoteId] = useState<number | null>(null);
   const [editingText, setEditingText] = useState('');
@@ -624,14 +630,117 @@ flag[i] = false;`}
         </div>
       </HandPage>
 
-      {/* PAGE 14 — Calculations */}
-      <HandPage pageNum={14} annotations={annotations} onAddAnnotation={onAddAnnotation} tool={tool} onSelectNote={(id) => setSelectedNoteId(id)}>
+      {/* PAGES 14–17 — Detected Blank Sheets (optional skip, faculty can manually override) */}
+      {[14, 15, 16, 17].map((blankNum) => {
+        const markedBlank = blankPages.includes(blankNum);
+        return (
+          <HandPage key={blankNum} pageNum={blankNum} annotations={annotations} onAddAnnotation={onAddAnnotation} tool={tool} onSelectNote={(id) => setSelectedNoteId(id)}>
+            <div
+              style={{
+                minHeight: 420,
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: 12,
+                textAlign: 'center',
+                border: markedBlank ? '1.5px dashed #b9c8c4' : '1px solid #cbd5e1',
+                borderRadius: 10,
+                padding: 28,
+                background: markedBlank ? 'rgba(241, 245, 249, 0.55)' : 'transparent',
+              }}
+            >
+              <div
+                style={{
+                  fontFamily: 'var(--f-mono)',
+                  fontSize: 11,
+                  fontWeight: 700,
+                  letterSpacing: '0.1em',
+                  padding: '4px 12px',
+                  borderRadius: 999,
+                  background: markedBlank ? '#e2e8f0' : '#fef3c7',
+                  color: markedBlank ? '#334155' : '#92400e',
+                  border: markedBlank ? '1px solid #94a3b8' : '1px solid #f59e0b',
+                }}
+              >
+                {markedBlank ? `BLANK PAGE ${blankNum} · NO INK DETECTED` : `PAGE ${blankNum} · OVERRIDDEN AS WRITTEN`}
+              </div>
+              <div style={{ fontSize: 13.5, color: '#475569', maxWidth: 360, lineHeight: 1.5 }}>
+                {markedBlank
+                  ? 'Auto-detected as blank. With "Skip blanks" enabled, Next/Prev (J/K) jumps straight over empty sheets to the next written or rough-work page.'
+                  : 'Manually marked as containing content. Navigation will stop on this page.'}
+              </div>
+              {onToggleBlankPage && (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onToggleBlankPage(blankNum);
+                  }}
+                  style={{
+                    marginTop: 4,
+                    padding: '6px 14px',
+                    borderRadius: 6,
+                    fontSize: 12,
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                    background: '#ffffff',
+                    color: '#0f172a',
+                    border: '1px solid #94a3b8',
+                  }}
+                >
+                  {markedBlank ? 'Mark as written (include in review)' : 'Mark back as blank'}
+                </button>
+              )}
+            </div>
+          </HandPage>
+        );
+      })}
+
+      {/* PAGE 18 — Last-Page Rough Work (ALWAYS PROTECTED — NEVER SKIPPED!) */}
+      <HandPage pageNum={18} annotations={annotations} onAddAnnotation={onAddAnnotation} tool={tool} onSelectNote={(id) => setSelectedNoteId(id)}>
+        {roughWorkPages.includes(18) && (
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: 8,
+              padding: '9px 14px',
+              marginBottom: 18,
+              borderRadius: 8,
+              background: '#fef3c7',
+              border: '1.5px solid #d97706',
+              color: '#78350f',
+              fontFamily: 'var(--f-sans)',
+              fontSize: 12,
+              fontWeight: 600,
+              lineHeight: 1.35,
+            }}
+          >
+            <span style={{ flex: '1 1 200px' }}>ROUGH / LATE WORK DETECTED AFTER BLANK PAGES (pp. 14–17)</span>
+            <span
+              style={{
+                fontFamily: 'var(--f-mono)',
+                fontSize: 10,
+                padding: '2px 7px',
+                borderRadius: 4,
+                background: '#d97706',
+                color: '#ffffff',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              PROTECTED · NEVER SKIPPED
+            </span>
+          </div>
+        )}
         <div className="hand">
           <div style={{ fontSize: 20, marginBottom: 16, textDecoration: 'underline', fontWeight: 600 }}>
             Rough Work &amp; Auxiliary Calculations
           </div>
           <p>TLB Hit Ratio calculations for Effective Memory Access Time (EMAT):</p>
-          <pre style={{ fontFamily: 'var(--f-hand)', fontSize: 17, marginLeft: 20 }}>
+          <pre style={{ fontFamily: 'var(--f-hand)', fontSize: 14.5, marginLeft: 0, whiteSpace: 'pre-wrap', wordBreak: 'break-word', lineHeight: 1.55 }}>
             {`EMAT = Hit_ratio * (TLB_time + Mem_time) + (1 - Hit_ratio) * (TLB_time + 2 * Mem_time)
 Given: Hit_ratio = 90% = 0.9, TLB_time = 20ns, Mem_time = 100ns
 EMAT = 0.9 * (20 + 100) + 0.1 * (20 + 200)

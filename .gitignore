@@ -23,7 +23,10 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# Runtime storage (keep sample inputs)
+# Compiled Tomcat artifacts (rebuilt by build_tomcat_war.py)
+tomcat/build/
+
+# Runtime storage (keep sample inputs used by UI demo buttons)
 storage/*.db
 storage/*.db-shm
 storage/*.db-wal
@@ -38,3 +41,46 @@ Thumbs.db
 !.vscode/extensions.json
 .idea/
 *.sw?
+
+# Academic docs, presentations, LaTeX, reports & non-runtime assets (kept locally)
+/*.pdf
+/*.pptx
+/*.docx
+/*.zip
+/*.tex
+/Capstone_Project_Logbook_*.md
+/Master_Plan_v3.html
+/architecture_guide.html
+/logbook.html
+/poster_render.html
+/presentation_render.html
+/report_render.html
+/research_papers_defense.html
+/review2_speaker_notes_render.html
+/speaker_notes.html
+/build_geval_beamer.py
+/build_geval_poster.py
+/build_geval_project_report.py
+/build_poster.py
+/build_project_report.py
+/build_review2_beamer.py
+/generate_architecture_pdf.py
+/generate_diagrams.py
+/generate_geval_speaker_notes.py
+/generate_logbook_pdf.py
+/generate_poster_pdf.py
+/generate_pptx.py
+/generate_report_pdf.py
+/generate_research_papers_defense_pdf.py
+/generate_review2_speaker_notes.py
+/generate_speaker_notes_pdf.py
+/GEval_Master_UML_and_User_Flow.md
+/GEval_User_Flow_and_File_Architecture.html
+/gitam_logo.png
+/paper1_method.jpg
+/Design/
+/Review_2_Presentation/
+/images/
+/images_generated/
+/images_optimized/
+/template_assets/

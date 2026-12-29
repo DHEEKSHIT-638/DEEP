@@ -59,8 +59,8 @@ export const Workspace: React.FC<WorkspaceProps> = ({ schedule, script, onExit, 
     }
     return {
       Q1: { value: 0, notAnswered: true },
-      Q2: { value: 4.5, notAnswered: false },
-      Q3: { value: 3.0, notAnswered: false },
+      Q2: { value: 1, notAnswered: false },
+      Q3: { value: 1, notAnswered: false },
     };
   });
   const [saveState, setSaveState] = useState<'saving' | 'saved' | 'error'>('saved');
@@ -71,6 +71,31 @@ export const Workspace: React.FC<WorkspaceProps> = ({ schedule, script, onExit, 
   const [showQP, setShowQP] = useState(false);
   const [showAIAssist, setShowAIAssist] = useState(false);
   const [visitedPages, setVisitedPages] = useState<Set<number>>(new Set([3]));
+  const [blankPages, setBlankPages] = useState<number[]>([14, 15, 16, 17]);
+  const [roughWorkPages, setRoughWorkPages] = useState<number[]>([18]);
+  const [skipBlankPages, setSkipBlankPages] = useState<boolean>(true);
+  const totalBookletPages = Math.max(18, script?.pages || 18);
+
+  // Toggle manual override for a page (e.g., faint pencil note on a detected blank sheet)
+  const handleToggleBlankPage = (pageNum: number) => {
+    setBlankPages((prev) =>
+      prev.includes(pageNum) ? prev.filter((p) => p !== pageNum) : [...prev, pageNum].sort((a, b) => a - b)
+    );
+  };
+
+  // Smart step: skips blank sheets when skipBlankPages is ON, ALWAYS stops on written & rough-work pages!
+  const stepToPage = (direction: 1 | -1) => {
+    let next = currentPage + direction;
+    while (next >= 3 && next <= totalBookletPages) {
+      const isBlank = blankPages.includes(next);
+      const isProtectedRough = roughWorkPages.includes(next);
+      if (!skipBlankPages || !isBlank || isProtectedRough) {
+        scrollToPage(next);
+        return;
+      }
+      next += direction;
+    }
+  };
   const [activeTimeSec, setActiveTimeSec] = useState(862); // 14:22
   const activeTimeRef = useRef(862);
   const [evaluationId, setEvaluationId] = useState<number>(1);
@@ -136,7 +161,7 @@ export const Workspace: React.FC<WorkspaceProps> = ({ schedule, script, onExit, 
     let closestPage = currentPage;
     let minDiff = Infinity;
 
-    const maxPage = Math.max(14, script?.pages || 14);
+    const maxPage = totalBookletPages;
     for (let p = 3; p <= maxPage; p++) {
       const el = document.getElementById(`script-page-${p}`);
       if (el) {
@@ -274,6 +299,12 @@ export const Workspace: React.FC<WorkspaceProps> = ({ schedule, script, onExit, 
       if (typeof data.activeTimeSec === 'number' && data.activeTimeSec > 0) {
         setActiveTimeSec(data.activeTimeSec);
       }
+      if (Array.isArray(data.blankPages) && data.blankPages.length > 0) {
+        setBlankPages(data.blankPages);
+      }
+      if (Array.isArray(data.roughWorkPages) && data.roughWorkPages.length > 0) {
+        setRoughWorkPages(data.roughWorkPages);
+      }
     });
     return () => {
       mounted = false;
@@ -293,16 +324,15 @@ export const Workspace: React.FC<WorkspaceProps> = ({ schedule, script, onExit, 
       if (e.key === '?') {
         e.preventDefault();
         setShowShortcuts((v) => !v);
-      } else if (e.key.toLowerCase() === 'j') {
-        const maxP = Math.max(14, script?.pages || 14);
-        scrollToPage(Math.min(maxP, currentPage + 1));
+      } else if (e.key.toLowerCase() === 'j' || e.key.toLowerCase() === 'n') {
+        stepToPage(1);
       } else if (e.key.toLowerCase() === 'k') {
-        scrollToPage(Math.max(3, currentPage - 1));
+        stepToPage(-1);
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [currentPage, script?.pages]);
+  }, [currentPage, totalBookletPages, blankPages, roughWorkPages, skipBlankPages]);
 
   return (
     <div
@@ -358,6 +388,11 @@ export const Workspace: React.FC<WorkspaceProps> = ({ schedule, script, onExit, 
             onPage={scrollToPage}
             visitedPages={visitedPages}
             annotations={annotations}
+            blankPages={blankPages}
+            roughWorkPages={roughWorkPages}
+            skipBlankPages={skipBlankPages}
+            onToggleSkipBlank={() => setSkipBlankPages((v) => !v)}
+            onToggleBlankPage={handleToggleBlankPage}
             onCollapse={() => setShowLeft(false)}
           />
         ) : (
@@ -456,6 +491,9 @@ export const Workspace: React.FC<WorkspaceProps> = ({ schedule, script, onExit, 
             zoom={zoom}
             rotation={0}
             currentPage={currentPage}
+            blankPages={blankPages}
+            roughWorkPages={roughWorkPages}
+            onToggleBlankPage={handleToggleBlankPage}
           />
         </div>
 
@@ -480,23 +518,41 @@ export const Workspace: React.FC<WorkspaceProps> = ({ schedule, script, onExit, 
           <button
             className="btn ghost small"
             style={{ width: 24, height: 24, padding: 0, borderRadius: '50%' }}
-            onClick={() => scrollToPage(Math.max(3, currentPage - 1))}
+            onClick={() => stepToPage(-1)}
             disabled={currentPage <= 3}
-            title="Previous page"
+            title={skipBlankPages ? 'Previous written / rough page (K)' : 'Previous page (K)'}
+            aria-label="Previous page"
           >
             <Icon.Chevron size={12} style={{ transform: 'rotate(180deg)' }} />
           </button>
-          <span className="mono xs" style={{ fontWeight: 600, letterSpacing: '0.04em' }}>
-            Page {currentPage} / 14
+          <span className="mono xs" style={{ fontWeight: 600, letterSpacing: '0.04em', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+            Page {currentPage} / {totalBookletPages}
+            {roughWorkPages.includes(currentPage) && (
+              <span className="chip warning" style={{ fontSize: 9.5, padding: '1px 6px' }}>ROUGH</span>
+            )}
+            {blankPages.includes(currentPage) && !roughWorkPages.includes(currentPage) && (
+              <span className="chip" style={{ fontSize: 9.5, padding: '1px 6px' }}>BLANK</span>
+            )}
           </span>
           <button
             className="btn ghost small"
             style={{ width: 24, height: 24, padding: 0, borderRadius: '50%' }}
-            onClick={() => scrollToPage(Math.min(14, currentPage + 1))}
-            disabled={currentPage >= 14}
-            title="Next page"
+            onClick={() => stepToPage(1)}
+            disabled={currentPage >= totalBookletPages}
+            title={skipBlankPages ? 'Next written / rough page (J)' : 'Next page (J)'}
+            aria-label="Next page"
           >
             <Icon.Chevron size={12} />
+          </button>
+          <div style={{ width: 1, height: 18, background: 'var(--line)' }} />
+          <button
+            type="button"
+            className={'btn small ' + (skipBlankPages ? 'secondary' : 'ghost')}
+            style={{ height: 24, padding: '0 8px', fontSize: 11, whiteSpace: 'nowrap' }}
+            onClick={() => setSkipBlankPages((v) => !v)}
+            title="Automatically skip empty pages during navigation (always stops on rough work)"
+          >
+            Skip blanks: {skipBlankPages ? 'ON' : 'OFF'}
           </button>
         </div>
       </main>
@@ -538,6 +594,8 @@ export const Workspace: React.FC<WorkspaceProps> = ({ schedule, script, onExit, 
           currentPage={currentPage}
           visitedPages={visitedPages}
           annotations={annotations}
+          blankPages={blankPages}
+          roughWorkPages={roughWorkPages}
           onGo={(p) => {
             scrollToPage(p);
             setShowMatrix(false);
@@ -591,8 +649,8 @@ export const Workspace: React.FC<WorkspaceProps> = ({ schedule, script, onExit, 
             </div>
             <div className="modal-body col gap-8">
               {[
-                ['J', 'Jump to next answer page'],
-                ['K', 'Jump to previous answer page'],
+                ['J / N', 'Jump to next written or rough-work page (skips blanks if ON)'],
+                ['K', 'Jump to previous written or rough-work page'],
                 ['Ctrl / ⌘ + Z', 'Undo last annotation'],
                 ['Ctrl / ⌘ + Y', 'Redo annotation'],
                 ['?', 'Toggle this shortcuts guide'],
@@ -982,6 +1040,11 @@ interface LeftNavigatorProps {
   onPage: (page: number) => void;
   visitedPages: Set<number>;
   annotations: AnnotationItem[];
+  blankPages: number[];
+  roughWorkPages: number[];
+  skipBlankPages: boolean;
+  onToggleSkipBlank: () => void;
+  onToggleBlankPage: (pageNum: number) => void;
   onCollapse: () => void;
 }
 
@@ -1223,10 +1286,15 @@ const LeftNavigator: React.FC<LeftNavigatorProps> = ({
   onPage,
   visitedPages,
   annotations,
+  blankPages,
+  roughWorkPages,
+  skipBlankPages,
+  onToggleSkipBlank,
+  onToggleBlankPage,
   onCollapse,
 }) => {
   const [docTab, setDocTab] = useState<'qp' | 'hidden' | 'thumbnails'>('qp');
-  const totalPages = script?.pages || 18;
+  const totalPages = Math.max(18, script?.pages || 18);
   const hiddenPages = script?.hiddenPages || 2;
 
   return (
@@ -1306,8 +1374,35 @@ const LeftNavigator: React.FC<LeftNavigatorProps> = ({
 
         {docTab === 'thumbnails' && (
           <div style={{ padding: '10px 8px' }}>
-            <div className="eyebrow" style={{ padding: '6px 8px' }}>
-              {totalPages - hiddenPages} evaluable · {hiddenPages} hidden
+            <div className="eyebrow" style={{ padding: '4px 8px 6px' }}>
+              {totalPages - hiddenPages - blankPages.length} written · {blankPages.length} blank · {roughWorkPages.length} rough
+            </div>
+            <div style={{ padding: '0 8px 8px' }}>
+              <button
+                type="button"
+                className={'btn small ' + (skipBlankPages ? 'secondary' : 'ghost')}
+                style={{ width: '100%', justifyContent: 'space-between', fontSize: 11, height: 28 }}
+                onClick={onToggleSkipBlank}
+              >
+                <span>Skip blank pages</span>
+                <span className="mono" style={{ fontWeight: 700 }}>{skipBlankPages ? 'ON' : 'OFF'}</span>
+              </button>
+              {roughWorkPages.length > 0 && (
+                <div
+                  className="xs"
+                  style={{
+                    marginTop: 6,
+                    padding: '6px 8px',
+                    borderRadius: 6,
+                    background: 'var(--warning-tint)',
+                    border: '1px solid var(--warning)',
+                    color: 'var(--warning)',
+                    lineHeight: 1.35,
+                  }}
+                >
+                  Rough / late work on P.{roughWorkPages.join(', P.')} — never skipped.
+                </div>
+              )}
             </div>
             <div className="col gap-6">
               {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => {
@@ -1315,6 +1410,8 @@ const LeftNavigator: React.FC<LeftNavigatorProps> = ({
                 const isCurrent = p === currentPage;
                 const isVisited = visitedPages.has(p);
                 const isAnnotated = annotations.some((a) => a.page === p);
+                const isBlank = blankPages.includes(p);
+                const isRough = roughWorkPages.includes(p);
 
                 if (isHidden) {
                   return (
@@ -1404,15 +1501,47 @@ const LeftNavigator: React.FC<LeftNavigatorProps> = ({
                         />
                       )}
                     </div>
-                    <div className="col">
-                      <div
-                        className="xs mono"
-                        style={{ color: isCurrent ? 'var(--primary)' : 'var(--ink-2)', fontWeight: 500 }}
-                      >
-                        P.{String(p).padStart(2, '0')}
+                    <div className="col" style={{ flex: 1, minWidth: 0 }}>
+                      <div className="row between align-center gap-4">
+                        <span
+                          className="xs mono"
+                          style={{ color: isCurrent ? 'var(--primary)' : isRough ? 'var(--warning)' : 'var(--ink-2)', fontWeight: 600 }}
+                        >
+                          P.{String(p).padStart(2, '0')}
+                        </span>
+                        {isRough && (
+                          <span className="chip warning" style={{ fontSize: 8.5, padding: '0 4px' }}>ROUGH</span>
+                        )}
+                        {isBlank && !isRough && (
+                          <span className="chip" style={{ fontSize: 8.5, padding: '0 4px', borderStyle: 'dashed' }}>BLANK</span>
+                        )}
                       </div>
-                      <div className="xs" style={{ color: 'var(--muted)' }}>
-                        {isVisited ? (isAnnotated ? 'Annotated' : 'Visited') : 'Unvisited'}
+                      <div className="row between align-center">
+                        <span className="xs" style={{ color: 'var(--muted)' }}>
+                          {isRough ? 'Check before submit' : isBlank ? 'No ink detected' : isVisited ? (isAnnotated ? 'Annotated' : 'Visited') : 'Unvisited'}
+                        </span>
+                        {!isRough && (
+                          <span
+                            role="button"
+                            tabIndex={0}
+                            className="xs"
+                            title={isBlank ? 'Mark this page as written' : 'Mark this page as blank'}
+                            style={{ color: 'var(--primary)', fontSize: 9.5, textDecoration: 'underline', cursor: 'pointer' }}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onToggleBlankPage(p);
+                            }}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter' || e.key === ' ') {
+                                e.stopPropagation();
+                                e.preventDefault();
+                                onToggleBlankPage(p);
+                              }
+                            }}
+                          >
+                            {isBlank ? 'Written' : 'Blank'}
+                          </span>
+                        )}
                       </div>
                     </div>
                   </button>
@@ -1979,6 +2108,8 @@ interface PageMatrixProps {
   currentPage: number;
   visitedPages: Set<number>;
   annotations: AnnotationItem[];
+  blankPages: number[];
+  roughWorkPages: number[];
   onGo: (page: number) => void;
   onClose: () => void;
 }
@@ -1988,56 +2119,59 @@ const PageMatrix: React.FC<PageMatrixProps> = ({
   currentPage,
   visitedPages,
   annotations,
+  blankPages,
+  roughWorkPages,
   onGo,
   onClose,
 }) => {
-  const totalPages = script?.pages || 24;
+  const totalPages = Math.max(18, script?.pages || 18);
   const hiddenPages = script?.hiddenPages || 2;
 
   return (
     <div className="modal-scrim" role="dialog" aria-modal="true" onClick={onClose}>
-      <div className="modal" style={{ maxWidth: 640 }} onClick={(e) => e.stopPropagation()}>
+      <div className="modal" style={{ maxWidth: 660 }} onClick={(e) => e.stopPropagation()}>
         <div className="modal-hd">
           <div className="modal-eyebrow">Page overview</div>
-          <div className="modal-title">Booklet · 24 pages</div>
+          <div className="modal-title">Booklet · {totalPages} pages</div>
         </div>
         <div className="modal-body">
-          <div className="row gap-16 mb-16 xs">
+          <div className="row gap-12 mb-16 xs flex-wrap">
             <span className="row gap-6 align-center">
-              <span style={{ width: 10, height: 10, background: 'var(--paper-2)', borderRadius: 2 }} /> Unvisited
+              <span style={{ width: 10, height: 10, background: 'var(--paper-2)', borderRadius: 2 }} /> Written
             </span>
             <span className="row gap-6 align-center">
               <span style={{ width: 10, height: 10, background: 'var(--primary-tint)', borderRadius: 2 }} /> Visited
             </span>
             <span className="row gap-6 align-center">
-              <span style={{ width: 10, height: 10, background: 'var(--warning-tint)', borderRadius: 2 }} /> Annotated
+              <span style={{ width: 10, height: 10, background: 'var(--surface)', border: '1px dashed var(--line-strong)', borderRadius: 2 }} /> Blank ({blankPages.length})
             </span>
             <span className="row gap-6 align-center">
-              <span
-                style={{
-                  width: 10,
-                  height: 10,
-                  background: 'repeating-linear-gradient(45deg, #d4d4d4 0, #d4d4d4 3px, #e5e5e5 3px, #e5e5e5 6px)',
-                  borderRadius: 2,
-                }}
-              />{' '}
-              Hidden
+              <span style={{ width: 10, height: 10, background: 'var(--warning-tint)', border: '1px solid var(--warning)', borderRadius: 2 }} /> Rough / Late ({roughWorkPages.length})
+            </span>
+            <span className="row gap-6 align-center">
+              <span style={{ width: 10, height: 10, background: 'repeating-linear-gradient(45deg, #d4d4d4 0, #d4d4d4 3px, #e5e5e5 3px, #e5e5e5 6px)', borderRadius: 2 }} /> Hidden
             </span>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(8, 1fr)', gap: 8 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: 8 }}>
             {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => {
               const isHidden = p <= hiddenPages;
               const isCurrent = p === currentPage;
               const isVisited = visitedPages.has(p);
               const isAnnotated = annotations.some((a) => a.page === p);
+              const isBlank = blankPages.includes(p);
+              const isRough = roughWorkPages.includes(p);
               const bg = isHidden
                 ? 'repeating-linear-gradient(45deg, #d4d4d4 0, #d4d4d4 3px, #e5e5e5 3px, #e5e5e5 6px)'
-                : isAnnotated
+                : isRough
                 ? 'var(--warning-tint)'
+                : isBlank
+                ? 'var(--surface)'
+                : isAnnotated
+                ? 'var(--success-tint)'
                 : isVisited
                 ? 'var(--primary-tint)'
                 : 'var(--paper-2)';
-              const color = isAnnotated ? 'var(--warning)' : isVisited ? 'var(--primary)' : 'var(--ink-2)';
+              const color = isRough ? 'var(--warning)' : isBlank ? 'var(--muted)' : isAnnotated ? 'var(--success)' : isVisited ? 'var(--primary)' : 'var(--ink-2)';
 
               return (
                 <button
@@ -2047,12 +2181,12 @@ const PageMatrix: React.FC<PageMatrixProps> = ({
                   style={{
                     aspectRatio: '3/4',
                     background: bg,
-                    border: '2px solid ' + (isCurrent ? 'var(--primary)' : 'transparent'),
+                    border: (isBlank && !isRough ? '1.5px dashed var(--line-strong)' : isRough ? '1.5px solid var(--warning)' : '2px solid ' + (isCurrent ? 'var(--primary)' : 'transparent')),
                     borderRadius: 4,
                     padding: 6,
                     textAlign: 'center',
                     cursor: isHidden ? 'not-allowed' : 'pointer',
-                    opacity: isHidden ? 0.6 : 1,
+                    opacity: isHidden ? 0.6 : isBlank && !isRough ? 0.8 : 1,
                     color,
                     display: 'flex',
                     flexDirection: 'column',
@@ -2060,10 +2194,10 @@ const PageMatrix: React.FC<PageMatrixProps> = ({
                     justifyContent: 'space-between',
                   }}
                 >
-                  <span className="mono" style={{ fontSize: 11, fontWeight: 600 }}>
-                    P.{p}
-                  </span>
-                  {isAnnotated && <span style={{ fontSize: 9 }}>●</span>}
+                  <span className="mono" style={{ fontSize: 11, fontWeight: 600 }}>P.{p}</span>
+                  {isRough && <span style={{ fontSize: 8.5, fontWeight: 700 }}>ROUGH</span>}
+                  {isBlank && !isRough && <span style={{ fontSize: 8.5 }}>BLANK</span>}
+                  {!isBlank && !isRough && isAnnotated && <span style={{ fontSize: 9 }}>●</span>}
                   {isHidden && <Icon.EyeOff size={10} />}
                 </button>
               );
@@ -2073,7 +2207,8 @@ const PageMatrix: React.FC<PageMatrixProps> = ({
         <div className="modal-ft">
           <div className="xs muted">
             <span className="mono">{visitedPages.size}</span> visited ·{' '}
-            <span className="mono">{annotations.length}</span> annotations ·{' '}
+            <span className="mono">{blankPages.length}</span> blank ·{' '}
+            <span className="mono">{roughWorkPages.length}</span> rough ·{' '}
             <span className="mono">{hiddenPages}</span> hidden
           </div>
           <button className="btn secondary" onClick={onClose}>

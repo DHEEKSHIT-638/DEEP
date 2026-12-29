@@ -1,8 +1,61 @@
 import smtplib
+from email.header import Header
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
+from email.utils import formataddr
 from typing import Optional, Dict, Any, List
 from backend.app.core.config import settings
+
+
+def _deliver_via_smtp(
+    msg: MIMEMultipart,
+    smtp_host: str,
+    smtp_port: int,
+    smtp_user: str,
+    smtp_pass: str,
+    from_email: str,
+    recipient_email: str,
+    use_tls: bool = True,
+) -> Dict[str, Any]:
+    """
+    Reliable SMTP delivery with:
+    - Proper EHLO -> STARTTLS -> EHLO sequence and 25s timeout
+    - Automatic fallback to SMTP_SSL on port 465 if port 587 STARTTLS drops/times out
+    Returns {"host", "port", "transport"} on success, raises last exception on total failure.
+    """
+    attempts = []
+    if smtp_port == 465:
+        attempts.append(("ssl", 465))
+        attempts.append(("starttls", 587))
+    else:
+        attempts.append(("starttls", smtp_port))
+        if smtp_host.lower().endswith("gmail.com"):
+            attempts.append(("ssl", 465))
+
+    last_err: Optional[Exception] = None
+    for mode, port in attempts:
+        try:
+            if mode == "ssl":
+                with smtplib.SMTP_SSL(smtp_host, port, timeout=25) as server:
+                    server.ehlo()
+                    server.login(smtp_user, smtp_pass)
+                    server.sendmail(from_email, [recipient_email], msg.as_string())
+            else:
+                with smtplib.SMTP(smtp_host, port, timeout=25) as server:
+                    server.ehlo()
+                    if use_tls:
+                        server.starttls()
+                        server.ehlo()
+                    server.login(smtp_user, smtp_pass)
+                    server.sendmail(from_email, [recipient_email], msg.as_string())
+            return {"host": smtp_host, "port": port, "transport": mode}
+        except smtplib.SMTPAuthenticationError as auth_err:
+            # Auth errors won't succeed on a fallback port — fail fast with clear error
+            raise auth_err
+        except Exception as err:
+            last_err = err
+    assert last_err is not None
+    raise last_err
 
 def build_invitation_html(
     recipient_name: str,
@@ -218,10 +271,10 @@ def send_faculty_invitation_email(
     raw_pass = (cfg.get("password") or settings.SMTP_PASSWORD or "").strip()
     smtp_pass = raw_pass.replace(" ", "")
     from_email = (cfg.get("from_email") or settings.SMTP_FROM_EMAIL or smtp_user or "coe-evaluations@university.edu").strip()
-    from_name = cfg.get("from_name") or settings.SMTP_FROM_NAME
+    from_name = (cfg.get("from_name") or settings.SMTP_FROM_NAME or "G-Eval Controller of Examinations (GITAM)").strip().strip('"')
     use_tls = cfg.get("use_tls", settings.SMTP_USE_TLS)
 
-    subject_line = "Action Required: Faculty Evaluation Appointment & Account Activation — Nov 2025 Cycle"
+    subject_line = "Action Required: Faculty Evaluation Appointment & Account Activation - Nov 2025 Cycle"
     html_body = build_invitation_html(
         recipient_name=recipient_name,
         faculty_code=faculty_code,
@@ -244,35 +297,34 @@ def send_faculty_invitation_email(
     if smtp_user and smtp_pass:
         try:
             msg = MIMEMultipart("alternative")
-            msg["Subject"] = subject_line
-            msg["From"] = f'"{from_name}" <{from_email}>'
-            msg["To"] = f'"{recipient_name}" <{recipient_email}>'
+            msg["Subject"] = str(Header(subject_line, "utf-8"))
+            msg["From"] = formataddr((str(Header(from_name, "utf-8")), from_email))
+            msg["To"] = formataddr((str(Header(recipient_name, "utf-8")), recipient_email))
 
             part1 = MIMEText(plain_text, "plain", "utf-8")
             part2 = MIMEText(html_body, "html", "utf-8")
             msg.attach(part1)
             msg.attach(part2)
 
-            if smtp_port == 465:
-                # SSL
-                server = smtplib.SMTP_SSL(smtp_host, smtp_port, timeout=12)
-            else:
-                # STARTTLS
-                server = smtplib.SMTP(smtp_host, smtp_port, timeout=12)
-                if use_tls:
-                    server.starttls()
-
-            server.login(smtp_user, smtp_pass)
-            server.sendmail(from_email, [recipient_email], msg.as_string())
-            server.quit()
+            delivery = _deliver_via_smtp(
+                msg=msg,
+                smtp_host=smtp_host,
+                smtp_port=smtp_port,
+                smtp_user=smtp_user,
+                smtp_pass=smtp_pass,
+                from_email=from_email,
+                recipient_email=recipient_email,
+                use_tls=use_tls,
+            )
 
             return {
                 "success": True,
                 "mode": "smtp_live",
-                "message": f"Real internet email successfully delivered to {recipient_email} via {smtp_host}:{smtp_port}.",
+                "message": f"Real internet email successfully delivered to {recipient_email} via {delivery['host']}:{delivery['port']} ({delivery['transport']}).",
                 "recipient": recipient_email,
-                "host": smtp_host,
-                "port": smtp_port,
+                "host": delivery["host"],
+                "port": delivery["port"],
+                "transport": delivery["transport"],
                 "from_email": from_email,
             }
         except Exception as e:
@@ -317,13 +369,13 @@ def test_smtp_connection(
 
     try:
         msg = MIMEMultipart("alternative")
-        msg["Subject"] = "✓ G-Eval Platform: Live SMTP Mail Relay Test Succeeded"
-        msg["From"] = f'"{from_name}" <{from_email}>'
+        msg["Subject"] = str(Header("G-Eval Platform: Live SMTP Mail Relay Test Succeeded", "utf-8"))
+        msg["From"] = formataddr((str(Header(from_name, "utf-8")), from_email))
         msg["To"] = test_recipient_email
 
         body_html = f"""
         <div style="font-family: sans-serif; max-width: 500px; padding: 24px; border: 1px solid #e2e8f0; border-radius: 8px;">
-          <h2 style="color: #166534; margin-top: 0;">✓ SMTP Live Connection Verified!</h2>
+          <h2 style="color: #004740; margin-top: 0;">SMTP Live Connection Verified</h2>
           <p>This actual email confirms that your <strong>G-Eval Examination Evaluation Platform (GITAM)</strong> can now send real live invitation emails across the internet.</p>
           <div style="background: #f8fafc; padding: 12px; border-radius: 6px; font-family: monospace; font-size: 12px;">
             Host: {smtp_host}:{smtp_port}<br>
@@ -335,22 +387,22 @@ def test_smtp_connection(
         """
         msg.attach(MIMEText(body_html, "html", "utf-8"))
 
-        if smtp_port == 465:
-            server = smtplib.SMTP_SSL(smtp_host, smtp_port, timeout=12)
-        else:
-            server = smtplib.SMTP(smtp_host, smtp_port, timeout=12)
-            if use_tls:
-                server.starttls()
-
-        server.login(smtp_user, smtp_pass)
-        server.sendmail(from_email, [test_recipient_email], msg.as_string())
-        server.quit()
+        delivery = _deliver_via_smtp(
+            msg=msg,
+            smtp_host=smtp_host,
+            smtp_port=smtp_port,
+            smtp_user=smtp_user,
+            smtp_pass=smtp_pass,
+            from_email=from_email,
+            recipient_email=test_recipient_email,
+            use_tls=use_tls,
+        )
 
         return {
             "success": True,
-            "message": f"Live test email sent successfully to {test_recipient_email}! Please check your inbox.",
-            "host": smtp_host,
-            "port": smtp_port,
+            "message": f"Live test email sent successfully to {test_recipient_email} via {delivery['host']}:{delivery['port']} ({delivery['transport']})!",
+            "host": delivery["host"],
+            "port": delivery["port"],
         }
     except Exception as e:
         return {

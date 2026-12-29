@@ -77,10 +77,29 @@ def get_evaluation(script_id: str, db: Session = Depends(get_db)):
 
     has_pdf = bool(script.pdf_path and os.path.exists(script.pdf_path))
 
+    # Detect blank pages & protected rough/late-work pages on real PDF booklets
+    blank_pages = []
+    rough_work_pages = []
+    last_written_page = script.total_pages
+    if has_pdf:
+        try:
+            from pypdf import PdfReader
+            from backend.app.worker.scanner import analyze_booklet_pages
+            reader = PdfReader(script.pdf_path)
+            report = analyze_booklet_pages(list(reader.pages), hidden_pages=script.hidden_pages or 2)
+            blank_pages = report["blank_pages"]
+            rough_work_pages = report["rough_work_pages"]
+            last_written_page = report["last_written_page"]
+        except Exception:
+            pass
+
     return {
         "evaluationId": evaluation_id,
         "hasPdf": has_pdf,
         "pdfUrl": f"/api/v1/scan/scripts/{script.id}/pdf" if has_pdf else None,
+        "blankPages": blank_pages,
+        "roughWorkPages": rough_work_pages,
+        "lastWrittenPage": last_written_page,
         "script": {
             "id": script.id,
             "schedule": script.schedule_code,

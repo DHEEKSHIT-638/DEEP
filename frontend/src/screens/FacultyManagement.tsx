@@ -796,7 +796,7 @@ const RegisterFacultyModal: React.FC<RegisterModalProps> = ({
           new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         status: isRealDelivered ? 'Delivered (Real SMTP)' : res.mode === 'smtp_failed' ? 'SMTP Failed' : 'Delivered (Simulated)',
         smtpRelay: isRealDelivered
-          ? `${res.host}:${res.port || 587} (TLS 1.3 - Real Internet Delivery)`
+          ? `${res.host}:${res.port || 587} (TLS/SSL - Real Internet Delivery)`
           : res.mode === 'smtp_failed'
           ? `Failed: ${res.error || res.message}`
           : 'smtp.university.edu:587 (Simulated Relay)',
@@ -807,9 +807,13 @@ const RegisterFacultyModal: React.FC<RegisterModalProps> = ({
       onDispatchEmail(emailRecord);
 
       if (res.mode === 'smtp_failed') {
-        alert(
-          `Real SMTP Mail Server Notice:\n\n${res.message || 'Authentication rejected by SMTP server.'}\n\nReason: Google returned "535 Bad Credentials". Please make sure that your SMTP_USER in .env matches the exact Google account where your 16-character App Password was generated!`
-        );
+        const rawErr = res.error || res.message || 'SMTP delivery failed.';
+        const hint = /535|auth|credential/i.test(rawErr)
+          ? 'Google rejected the login (535). Verify SMTP_USER matches the exact Google account that generated your 16-character App Password.'
+          : /timeout|disconnect|closed/i.test(rawErr)
+          ? 'The SMTP connection timed out or dropped mid-session. Ensure the FastAPI backend is running and port 587/465 is reachable (auto-fallback to SSL:465 is now enabled).'
+          : 'Check that the FastAPI backend is running and SMTP settings in .env are valid.';
+        alert(`Real SMTP Mail Server Notice:\n\n${rawErr}\n\n${hint}`);
       }
 
       // Auto-enroll faculty into active directory
@@ -865,6 +869,7 @@ const RegisterFacultyModal: React.FC<RegisterModalProps> = ({
         });
 
         const isRealDelivered = res.mode === 'smtp_live';
+        const isFailed = res.mode === 'smtp_failed';
         emailRecords.push({
           id: `MSG-BLK-${r.code}`,
           recipientName: r.name,
@@ -873,14 +878,16 @@ const RegisterFacultyModal: React.FC<RegisterModalProps> = ({
           dept: r.dept,
           subjects: r.subjects,
           capacity: r.capacity,
-          subjectLine: 'Action Required: Faculty Evaluation Appointment & Account Activation — Nov 2025 Cycle',
+          subjectLine: 'Action Required: Faculty Evaluation Appointment & Account Activation - Nov 2025 Cycle',
           timestamp:
             new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) +
             ' ' +
             new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-          status: isRealDelivered ? 'Delivered (Real SMTP)' : 'Delivered (Simulated)',
+          status: isRealDelivered ? 'Delivered (Real SMTP)' : isFailed ? 'SMTP Failed' : 'Delivered (Simulated)',
           smtpRelay: isRealDelivered
-            ? `${res.host}:${res.port || 587} (TLS 1.3 - Real Internet Delivery)`
+            ? `${res.host}:${res.port || 587} (TLS/SSL - Real Internet Delivery)`
+            : isFailed
+            ? `Failed: ${res.error || res.message}`
             : 'smtp.university.edu:587 (Simulated Relay)',
           token: token,
           registrationLink: link,

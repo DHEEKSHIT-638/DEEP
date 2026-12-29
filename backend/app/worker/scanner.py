@@ -13,6 +13,73 @@ def compute_file_sha256(filepath: Path) -> str:
             sha256.update(chunk)
     return sha256.hexdigest()
 
+
+ROUGH_WORK_KEYWORDS = ("rough", "scratch", "calculation", "auxiliary", "work sheet", "draft calc")
+
+
+def analyze_booklet_pages(pages: List[Any], hidden_pages: int = 2) -> Dict[str, Any]:
+    """
+    Classifies each evaluable page (after hidden identity cover pages) as:
+    - 'written': contains substantive text, embedded images, or vector drawing ops
+    - 'blank': empty / near-empty sheet safe to mark & optionally skip
+    - 'rough_work': non-blank page appearing AFTER a blank gap (or containing rough-work keywords)
+                    — ALWAYS protected and NEVER skipped so faculty never miss last-page rough work!
+    """
+    blank_pages: List[int] = []
+    written_pages: List[int] = []
+    rough_work_pages: List[int] = []
+    page_statuses: Dict[int, str] = {}
+
+    for idx, page in enumerate(pages, start=1):
+        if idx <= hidden_pages:
+            page_statuses[idx] = "hidden"
+            continue
+
+        try:
+            text = (page.extract_text() or "").strip()
+        except Exception:
+            text = ""
+        try:
+            img_count = len(page.images)
+        except Exception:
+            img_count = 0
+        try:
+            content = page.get_contents()
+            raw_len = len(content.get_data()) if content is not None else 0
+        except Exception:
+            raw_len = 0
+
+        is_blank = (len(text) < 12) and (img_count == 0) and (raw_len < 120)
+        if is_blank:
+            blank_pages.append(idx)
+            page_statuses[idx] = "blank"
+        else:
+            written_pages.append(idx)
+            page_statuses[idx] = "written"
+
+    # Protect any non-blank page that appears AFTER a blank gap (e.g., last-page rough work!)
+    # or explicitly contains rough-work headings.
+    first_blank = min(blank_pages) if blank_pages else None
+    for idx in written_pages:
+        try:
+            lower_text = (pages[idx - 1].extract_text() or "").lower()
+        except Exception:
+            lower_text = ""
+        after_blank_gap = first_blank is not None and idx > first_blank
+        is_last_nonblank = idx == len(pages)
+        has_rough_kw = any(kw in lower_text for kw in ROUGH_WORK_KEYWORDS)
+        if (after_blank_gap or (is_last_nonblank and has_rough_kw)):
+            rough_work_pages.append(idx)
+            page_statuses[idx] = "rough_work"
+
+    return {
+        "blank_pages": blank_pages,
+        "rough_work_pages": rough_work_pages,
+        "written_pages": written_pages,
+        "last_written_page": max(written_pages) if written_pages else hidden_pages,
+        "page_statuses": page_statuses,
+    }
+
 def process_scanned_batch(
     batch_id: str,
     subject_code: str,
@@ -73,6 +140,8 @@ def process_scanned_batch(
         
         # Pages 1 and 2 are classified as student identity sheets (HIDDEN)
         hidden_pages_count = min(2, booklet_page_count)
+        booklet_pages = [reader.pages[p] for p in range(current_page_idx, end_idx)]
+        content_report = analyze_booklet_pages(booklet_pages, hidden_pages=hidden_pages_count)
         
         generated_scripts.append({
             "id": script_id,
@@ -83,6 +152,10 @@ def process_scanned_batch(
             "pages": booklet_page_count,
             "hidden_pages": hidden_pages_count,
             "evaluable_pages": max(1, booklet_page_count - hidden_pages_count),
+            "blank_pages": content_report["blank_pages"],
+            "rough_work_pages": content_report["rough_work_pages"],
+            "last_written_page": content_report["last_written_page"],
+            "page_statuses": content_report["page_statuses"],
             "quality": 0.96,
             "file_size_kb": file_size_kb,
             "sha256_hash": sha256_seal,
