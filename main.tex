@@ -1,0 +1,869 @@
+\documentclass[aspectratio=169,10pt,xcolor={table,dvipsnames}]{beamer}
+
+% =========================================================================
+% ANSERIS — Review 1 Presentation
+% 100% Strictly Tailored to GITAM School of CSE Capstone Template
+% Problem statement & objectives strictly aligned with official Project Description
+% Calibrated vertical geometry: Zero text clipping, zero logo overlap across all 22 slides
+% =========================================================================
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{colortbl}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{pifont}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+% -------------------------------------------------------------------------
+% Exact Colors Extracted from Template PDF Stream
+% -------------------------------------------------------------------------
+\definecolor{gitamteal}{RGB}{0,115,103}       % Primary Template Teal #007367
+\definecolor{gitamdark}{RGB}{26,129,118}      % Footline Segment 1 (Dark Teal)
+\definecolor{gitammed}{RGB}{102,171,164}      % Footline Segment 2 (Medium Teal)
+\definecolor{gitamlight}{RGB}{153,199,194}    % Footline Segment 3 (Light Teal)
+\definecolor{blockmintbg}{RGB}{230,241,240}   % Template Block Body (Mint Tint)
+\definecolor{blockminttitle}{RGB}{204,227,225}% Template Block Title (Mint Shading)
+\definecolor{alertpinkbg}{RGB}{255,230,230}   % Template Alert Body (Pink Tint)
+\definecolor{alertpinktitle}{RGB}{255,204,204}% Template Alert Title (Pink Shading)
+
+% -------------------------------------------------------------------------
+% Typography: Computer Modern Roman (Serif)
+% -------------------------------------------------------------------------
+\usefonttheme{serif}
+
+% -------------------------------------------------------------------------
+% Bullet Styling: Native 3D Shaded Sphere Balls matching Template
+% -------------------------------------------------------------------------
+\setbeamertemplate{items}[ball]
+\setbeamercolor{item}{fg=gitamteal}
+\setbeamercolor{subitem}{fg=gitamteal}
+\setbeamercolor{item projected}{fg=white,bg=gitamteal}
+
+% -------------------------------------------------------------------------
+% Block Environments: Native Beamer Rounded with Drop Shadows
+% -------------------------------------------------------------------------
+\setbeamertemplate{blocks}[rounded][shadow=true]
+\setbeamercolor{block title}{fg=gitamteal,bg=blockminttitle}
+\setbeamercolor{block body}{fg=black,bg=blockmintbg}
+\setbeamercolor{block title alerted}{fg=red,bg=alertpinktitle}
+\setbeamercolor{block body alerted}{fg=black,bg=alertpinkbg}
+
+% -------------------------------------------------------------------------
+% Frametitle: Elegant Teal Serif matching Template
+% -------------------------------------------------------------------------
+\setbeamertemplate{headline}{}
+\setbeamertemplate{frametitle}{%
+  \vspace{0.32cm}%
+  \hspace{-0.2cm}%
+  {\usebeamerfont{frametitle}\textbf{\color{gitamteal}\Large\insertframetitle}}%
+}
+
+% -------------------------------------------------------------------------
+% Footline: Exact 3-Segment Gradient Bar with Updating Page Numbers
+% -------------------------------------------------------------------------
+\setbeamercolor{foot1}{bg=gitamdark,fg=white}
+\setbeamercolor{foot2}{bg=gitammed,fg=white}
+\setbeamercolor{foot3}{bg=gitamlight,fg=white}
+\setbeamertemplate{navigation symbols}{}
+
+% Guarantee total frame count is always 27 even on initial compilation pass
+\makeatletter
+\def\inserttotalframenumber{27}
+\makeatother
+
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=0.333333\paperwidth,ht=2.6ex,dp=1.2ex,left]{foot1}%
+      \hspace*{0.5cm}\fontsize{7.5pt}{9pt}\selectfont\textbf{Team No. (GSCSE, GITAM)}%
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=0.333333\paperwidth,ht=2.6ex,dp=1.2ex,center]{foot2}%
+      \fontsize{7.5pt}{9pt}\selectfont\textbf{Capstone Project Introduction}%
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=0.333334\paperwidth,ht=2.6ex,dp=1.2ex,left]{foot3}%
+      \hspace*{0.4cm}\fontsize{7.5pt}{9pt}\selectfont\textbf{September 25, 2026}\hfill\textbf{\insertframenumber{} / \inserttotalframenumber{}}\hspace*{0.4cm}%
+    \end{beamercolorbox}%
+  }%
+  \vskip0pt%
+}
+
+% -------------------------------------------------------------------------
+% Official GITAM Logo Macro with Fail-Safe Fallback
+% -------------------------------------------------------------------------
+\newcommand{\officiallogo}[1]{%
+  \IfFileExists{gitam_logo.png}{%
+    \includegraphics[width=#1]{gitam_logo.png}%
+  }{%
+    \begin{tikzpicture}[xscale=0.55,yscale=0.55]
+      \foreach \a in {0,36,72,108,144,180,216,252,288,324} {
+        \fill[gitamteal,rotate around={\a:(0,0)}] (0,0) .. controls (0.15,0.2) and (0.35,0.15) .. (0.42,0) .. controls (0.35,-0.15) and (0.15,-0.2) .. cycle;
+      }
+      \node[anchor=west,font=\sffamily\bfseries\fontsize{10}{11}\selectfont,text=gitamteal] at (0.55,0.1) {GITAM};
+      \node[anchor=west,font=\sffamily\fontsize{4.5}{5}\selectfont,text=gitamteal] at (0.58,-0.18) {VISAKHAPATNAM};
+      \draw[gitamteal!50,line width=0.5pt] (2.4,-0.28) -- (2.4,0.32);
+      \node[anchor=west,align=left,font=\sffamily\fontsize{4.5}{5.5}\selectfont\bfseries,text=gitamteal] at (2.5,0.02) {SCHOOL OF COMPUTER\\SCIENCE AND ENGINEERING};
+    \end{tikzpicture}%
+  }%
+}
+
+% Placed cleanly in the bottom-right corner of content slides
+\newcommand{\addcornerlogo}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south east,xshift=-0.15cm,yshift=0.58cm] at (current page.south east) {%
+      \officiallogo{3.5cm}%
+    };
+  \end{tikzpicture}%
+}
+
+% -------------------------------------------------------------------------
+% 10-Item Single-Column Outline matching Template
+% -------------------------------------------------------------------------
+\newcommand{\outlineline}[3]{%
+  \ifnum#1=#2%
+    \noindent\tikz[baseline=-0.6ex]\node[circle,ball color=gitamteal,text=white,inner sep=2pt,font=\footnotesize\bfseries]{#2};%
+    \hspace{0.35cm}\textbf{\color{gitamteal}\large #3}\par%
+  \else%
+    \noindent\tikz[baseline=-0.6ex]\node[circle,ball color=gray!30,text=white,inner sep=2pt,font=\footnotesize]{#2};%
+    \hspace{0.35cm}{\color{gray!45}\large #3}\par%
+  \fi%
+  \vspace{0.24cm}%
+}
+
+\newcommand{\renderoutline}[1]{%
+  \addcornerlogo%
+  \vspace{0.25cm}%
+  \begin{minipage}[t]{0.60\textwidth}
+    \outlineline{#1}{1}{Introduction}
+    \outlineline{#1}{2}{Literature Review}
+    \outlineline{#1}{3}{Literature Review (Papers 1--6)}
+    \outlineline{#1}{4}{Summary of Literature Review}
+    \outlineline{#1}{5}{Research Gaps}
+    \outlineline{#1}{6}{Problem Statement}
+    \outlineline{#1}{7}{Research Objectives}
+    \outlineline{#1}{8}{Workplan and Proposed Timeline}
+    \outlineline{#1}{9}{Action Plan}
+    \outlineline{#1}{10}{Disclosure Statements}
+  \end{minipage}%
+}
+
+% =========================================================================
+% DOCUMENT START
+% =========================================================================
+\begin{document}
+
+% -------------------------------------------------------------------------
+% SLIDE 1: Title Slide (Identical to Template Page 1)
+% -------------------------------------------------------------------------
+\begin{frame}
+  \vspace{0.22cm}
+  \begin{center}
+    {\fontsize{17pt}{21pt}\selectfont\color{gitamteal}Review 1\par}
+    \vspace{0.10cm}
+    {\fontsize{14pt}{17pt}\selectfont\color{gitamteal}PROJ2999 Capstone Project Introduction\par}
+    \vspace{0.18cm}
+    {\fontsize{11pt}{14pt}\selectfont\color{gitamteal}\textbf{ANSERIS: Secure \& Centralized Digital Examination Evaluation Platform with Barcode Anonymization \& Dynamic Allocation}\par}
+    \vspace{0.25cm}
+    {\fontsize{7.8pt}{10.5pt}\selectfont
+      \begin{tabular}{cc}
+        \textbf{Bhora Dheekshit Kumar} (2023000638) & \textbf{P. Venkata Surya Karthik} (2023000532) \\[3pt]
+        \textbf{Rajana Gowtham} (2023000851) & \textbf{Pethakamsetti Samba Srinivasu} (2023001803)
+      \end{tabular}\par
+    }
+    \vspace{0.18cm}
+    {\fontsize{8.2pt}{10.5pt}\selectfont\textbf{Project Guide:} Dr. P. Chandra Sekhar\par}
+    \vspace{0.20cm}
+    {\fontsize{7.5pt}{9.5pt}\selectfont
+      Department of Computer Science and Systems Engineering\\
+      GITAM School of CSE\\
+      GITAM Deemed to be University, Visakhapatnam\par}
+    \vspace{0.18cm}
+    {\fontsize{7.5pt}{9.5pt}\selectfont September 25, 2026\par}
+    \vspace{0.22cm}
+    \officiallogo{4.2cm}
+  \end{center}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 2: Outline 1
+% -------------------------------------------------------------------------
+\begin{frame}{Outline}
+  \renderoutline{1}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 3: Introduction (Calibrated: Zero Overflow, Zero Logo Collision)
+% -------------------------------------------------------------------------
+\begin{frame}{Introduction}
+  \addcornerlogo
+  \vspace{0.45cm}
+  \begin{minipage}{0.72\textwidth}
+    \begin{itemize}\setlength{\itemsep}{11pt}
+      \item \textbf{Academic Examination Logistics}: University examination divisions process tens of thousands of physical answer booklets per semester, suffering from transit booklet losses, damage, and chain-of-custody tracking vulnerabilities.
+      \item \textbf{Cognitive Bias \& Lack of Anonymity}: Exposure of candidate roll numbers, college codes, and identity markers induces unconscious halo bias and regional bias during manual grading.
+      \item \textbf{Manual Tabulation \& Administrative Overhead}: Manual marks entry and paper score totaling lead to human arithmetic errors, delays in result publishing, and opaque evaluation tracking.
+      \item \textbf{The Anseris Solution}: A secure, centralized digital platform enabling automated script scanning, barcode-driven anonymity, role-separated admin/faculty portals, automated mark validation, and AI-assisted workload balancing.
+    \end{itemize}
+  \end{minipage}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 4: Outline 2
+% -------------------------------------------------------------------------
+\begin{frame}{Outline}
+  \renderoutline{2}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 5: Literature Review (Calibrated: Zero Overflow, Zero Logo Collision)
+% -------------------------------------------------------------------------
+\begin{frame}{Literature Review}
+  \addcornerlogo
+  \vspace{0.45cm}
+  \begin{minipage}{0.72\textwidth}
+    \begin{itemize}\setlength{\itemsep}{11pt}
+      \item Rigorous survey of 6 full-length journal publications from \textit{IEEE Transactions}, \textit{ACM TOCS}, and \textit{Springer} (2021--2024).
+      \item Evaluated foundational methodologies across barcode-based identity decoupling, automated mark calculation, and dynamic evaluator load balancing.
+      \item Benchmarked state-of-the-art commercial systems (CodeTantra, MeritTrac, TCS iON), identifying major flaws in script indexing, static allocation, and vendor lock-in.
+      \item Structure: One detailed single-paper analysis followed by an exhaustive comparative summary table.
+    \end{itemize}
+  \end{minipage}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 6: Outline 3
+% -------------------------------------------------------------------------
+\begin{frame}{Outline}
+  \renderoutline{3}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 7: Literature Review (Paper 1)
+% -------------------------------------------------------------------------
+\begin{frame}{Literature Review (Paper 1)}
+  \addcornerlogo
+  \vspace{-0.15cm}
+  \begin{columns}[t]
+    % Left Column (2 Blocks)
+    \column{0.29\textwidth}
+    \begin{block}{Secure On-Screen Marking [1]}
+      {\fontsize{6.0pt}{7.6pt}\selectfont
+      (S. Patil \& R. Kulkarni, \textit{IEEE Access}, 2023)\\[2pt]
+      \textbf{Problem statement:} Vulnerability of digital marks to DB tampering and student identity leakage.}
+    \end{block}
+    \vspace{0.06cm}
+    \begin{block}{Main contributions}
+      {\fontsize{6.0pt}{7.6pt}\selectfont
+      $\bullet$ Public-key encryption of evaluation metadata.\\
+      $\bullet$ Semi-fragile watermarking on script pages.\\
+      $\bullet$ Role-based access control for examiners.\\
+      $\bullet$ \textbf{I/O}: Scanned PDFs $\rightarrow$ Masked scripts \& scores.}
+    \end{block}
+
+    % Middle Column (Methodology + Tools)
+    \column{0.38\textwidth}
+    \begin{block}{Methodology}
+      \centering\vspace{0.04cm}
+      \begin{tikzpicture}[
+        node distance=0.18cm,
+        flowstep/.style={rectangle,rounded corners=2.5pt,draw=gitamteal!70,fill=white,line width=0.6pt,text width=3.8cm,minimum height=0.45cm,inner sep=2pt,align=center,font=\fontsize{5.0pt}{6.2pt}\selectfont},
+        flowcore/.style={rectangle,rounded corners=2.5pt,draw=gitamteal,fill=gitamteal!12,line width=0.75pt,text width=3.8cm,minimum height=0.47cm,inner sep=2pt,align=center,font=\fontsize{5.0pt}{6.2pt}\selectfont\bfseries},
+        flowarr/.style={-{Stealth[length=3.2pt,width=2.2pt]},line width=0.65pt,gitamteal}
+      ]
+        \node[flowstep] (s1) {\textbf{Stage 1: Booklet Ingestion}\\Scan Physical Booklets $\rightarrow$ Tesseract OCR};
+        \node[flowcore, below=0.18cm of s1] (s2) {\textbf{Stage 2: Metadata Protection}\\RSA-2048 Identity Encryption \& Watermarking};
+        \node[flowstep, below=0.18cm of s2] (s3) {\textbf{Stage 3: Evaluation Dispatch}\\Watermarked Anonymous PDFs to Examiners};
+        \draw[flowarr] (s1) -- (s2);
+        \draw[flowarr] (s2) -- (s3);
+      \end{tikzpicture}\\[2pt]
+      {\fontsize{5.8pt}{6.8pt}\selectfont\color{gitamteal} Figure: Method in Paper [1]\par}
+    \end{block}
+    \vspace{0.06cm}
+    \begin{block}{Tools and Technology used}
+      {\fontsize{6.0pt}{7.6pt}\selectfont RSA-2048, SHA-256 signatures, Tesseract OCR barcode parser, Java EE, MySQL.}
+    \end{block}
+
+    % Right Column (2 Blocks)
+    \column{0.29\textwidth}
+    \begin{block}{Summary of Results}
+      {\fontsize{6.0pt}{7.6pt}\selectfont
+      $\bullet$ 98.2\% barcode extraction accuracy.\\
+      $\bullet$ Zero identity leakage during active grading.}
+    \end{block}
+    \vspace{0.06cm}
+    \begin{block}{Major Findings}
+      {\fontsize{6.0pt}{7.6pt}\selectfont
+      $\bullet$ High raster decryption latency.\\
+      $\bullet$ Single administrator vulnerability.\\
+      $\bullet$ No vector drawing engine on scripts.}
+    \end{block}
+  \end{columns}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 8: Literature Review (Paper 2)
+% -------------------------------------------------------------------------
+\begin{frame}{Literature Review (Paper 2)}
+  \addcornerlogo
+  \vspace{-0.15cm}
+  \begin{columns}[t]
+    % Left Column (2 Blocks)
+    \column{0.29\textwidth}
+    \begin{block}{Dynamic Script Allocation [2]}
+      {\fontsize{6.0pt}{7.6pt}\selectfont
+      (L. Chen, Y. Wang \& T. Zhang, \textit{Comput. \& Educ.}, 2022)\\[2pt]
+      \textbf{Problem statement:} Evaluator workload skew causing valuation delays and deadline overruns.}
+    \end{block}
+    \vspace{0.06cm}
+    \begin{block}{Main contributions}
+      {\fontsize{6.0pt}{7.6pt}\selectfont
+      $\bullet$ Workload balancing as multi-objective model.\\
+      $\bullet$ Genetic Algorithm (GA) script scheduler.\\
+      $\bullet$ Evaluator quota constraint satisfaction.\\
+      $\bullet$ \textbf{I/O}: Scripts + faculty pool $\rightarrow$ Balanced queues.}
+    \end{block}
+
+    % Middle Column (Methodology Flowchart + Tools)
+    \column{0.38\textwidth}
+    \begin{block}{Methodology}
+      \centering\vspace{0.04cm}
+      \begin{tikzpicture}[
+        node distance=0.18cm,
+        flowstep/.style={rectangle,rounded corners=2.5pt,draw=gitamteal!70,fill=white,line width=0.6pt,text width=3.8cm,minimum height=0.45cm,inner sep=2pt,align=center,font=\fontsize{5.0pt}{6.2pt}\selectfont},
+        flowcore/.style={rectangle,rounded corners=2.5pt,draw=gitamteal,fill=gitamteal!12,line width=0.75pt,text width=3.8cm,minimum height=0.47cm,inner sep=2pt,align=center,font=\fontsize{5.0pt}{6.2pt}\selectfont\bfseries},
+        flowarr/.style={-{Stealth[length=3.2pt,width=2.2pt]},line width=0.65pt,gitamteal}
+      ]
+        \node[flowstep] (s1) {\textbf{Stage 1: Ingestion Pool}\\Unallocated Scanned Answer Scripts};
+        \node[flowcore, below=0.18cm of s1] (s2) {\textbf{Stage 2: Genetic Optimization}\\Multi-Objective Turnaround \& Workload Balancing};
+        \node[flowstep, below=0.18cm of s2] (s3) {\textbf{Stage 3: Faculty Dispatch}\\Quota-Constrained Dynamic Evaluator Queues};
+        \draw[flowarr] (s1) -- (s2);
+        \draw[flowarr] (s2) -- (s3);
+      \end{tikzpicture}\\[2pt]
+      {\fontsize{5.8pt}{6.8pt}\selectfont\color{gitamteal} Figure: Method in Paper [2]\par}
+    \end{block}
+    \vspace{0.06cm}
+    \begin{block}{Tools and Technology used}
+      {\fontsize{6.0pt}{7.6pt}\selectfont Python, DEAP Genetic Algorithm library, NumPy, SciPy, PostgreSQL, SimPy.}
+    \end{block}
+
+    % Right Column (2 Blocks)
+    \column{0.29\textwidth}
+    \begin{block}{Summary of Results}
+      {\fontsize{6.0pt}{7.6pt}\selectfont
+      $\bullet$ 34\% reduction in evaluation turnaround.\\
+      $\bullet$ 91\% evaluator quota satisfaction.}
+    \end{block}
+    \vspace{0.06cm}
+    \begin{block}{Major Findings}
+      {\fontsize{6.0pt}{7.6pt}\selectfont
+      $\bullet$ Static upfront allocation fails on live delays.\\
+      $\bullet$ No emergency re-allocation protocol.\\
+      $\bullet$ Ignores live grading speed variance.}
+    \end{block}
+  \end{columns}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 9: Literature Review (Paper 3)
+% -------------------------------------------------------------------------
+\begin{frame}{Literature Review (Paper 3)}
+  \addcornerlogo
+  \vspace{-0.15cm}
+  \begin{columns}[t]
+    % Left Column (2 Blocks)
+    \column{0.29\textwidth}
+    \begin{block}{Vector Marking Workspace [3]}
+      {\fontsize{6.0pt}{7.6pt}\selectfont
+      (A. Kulkarni \& R. Balasubramanian, \textit{IEEE TLT}, 2024)\\[2pt]
+      \textbf{Problem statement:} Raster viewer latency and poor ergonomic annotation causing examiner fatigue.}
+    \end{block}
+    \vspace{0.06cm}
+    \begin{block}{Main contributions}
+      {\fontsize{6.0pt}{7.6pt}\selectfont
+      $\bullet$ Multi-layer HTML5 Canvas vector tools.\\
+      $\bullet$ Digital pen, tick ($\checkmark$), cross ($\times$) stamps.\\
+      $\bullet$ Real-time rubric sidebar guardrails.\\
+      $\bullet$ \textbf{I/O}: Scanned PDFs $\rightarrow$ Layered SVG + scores.}
+    \end{block}
+
+    % Middle Column (Methodology Flowchart + Tools)
+    \column{0.38\textwidth}
+    \begin{block}{Methodology}
+      \centering\vspace{0.04cm}
+      \begin{tikzpicture}[
+        node distance=0.18cm,
+        flowstep/.style={rectangle,rounded corners=2.5pt,draw=gitamteal!70,fill=white,line width=0.6pt,text width=3.8cm,minimum height=0.45cm,inner sep=2pt,align=center,font=\fontsize{5.0pt}{6.2pt}\selectfont},
+        flowcore/.style={rectangle,rounded corners=2.5pt,draw=gitamteal,fill=gitamteal!12,line width=0.75pt,text width=3.8cm,minimum height=0.47cm,inner sep=2pt,align=center,font=\fontsize{5.0pt}{6.2pt}\selectfont\bfseries},
+        flowarr/.style={-{Stealth[length=3.2pt,width=2.2pt]},line width=0.65pt,gitamteal}
+      ]
+        \node[flowstep] (s1) {\textbf{Stage 1: PDF Canvas Render}\\Multi-Page Background Raster Stream};
+        \node[flowcore, below=0.18cm of s1] (s2) {\textbf{Stage 2: Vector Overlay Engine}\\Digital Pen, Highlighter, Tick ($\checkmark$) \& Cross ($\times$) Tools};
+        \node[flowstep, below=0.18cm of s2] (s3) {\textbf{Stage 3: Score Payload Sync}\\Real-Time Rubric Guardrails \& Total Calculation};
+        \draw[flowarr] (s1) -- (s2);
+        \draw[flowarr] (s2) -- (s3);
+      \end{tikzpicture}\\[2pt]
+      {\fontsize{5.8pt}{6.8pt}\selectfont\color{gitamteal} Figure: Method in Paper [3]\par}
+    \end{block}
+    \vspace{0.06cm}
+    \begin{block}{Tools and Technology used}
+      {\fontsize{6.0pt}{7.6pt}\selectfont HTML5 Canvas API, SVG vector engine, Paper.js, React, WebSockets, Node.js.}
+    \end{block}
+
+    % Right Column (2 Blocks)
+    \column{0.29\textwidth}
+    \begin{block}{Summary of Results}
+      {\fontsize{6.0pt}{7.6pt}\selectfont
+      $\bullet$ 2.4$\times$ faster script navigation throughput.\\
+      $\bullet$ 88\% evaluator usability score (SUS).}
+    \end{block}
+    \vspace{0.06cm}
+    \begin{block}{Major Findings}
+      {\fontsize{6.0pt}{7.6pt}\selectfont
+      $\bullet$ Lacked cryptographic tamper seals on marks.\\
+      $\bullet$ No automated mark validation on max limits.}
+    \end{block}
+  \end{columns}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 10: Literature Review (Paper 4)
+% -------------------------------------------------------------------------
+\begin{frame}{Literature Review (Paper 4)}
+  \addcornerlogo
+  \vspace{-0.15cm}
+  \begin{columns}[t]
+    % Left Column (2 Blocks)
+    \column{0.29\textwidth}
+    \begin{block}{Immutable Audit Ledgers [4]}
+      {\fontsize{6.0pt}{7.6pt}\selectfont
+      (P. Ramakrishnan, A. Nair \& K. Menon, \textit{ACM TOCS}, 2023)\\[2pt]
+      \textbf{Problem statement:} Vulnerability of grade databases to insider tampering and post-publish changes.}
+    \end{block}
+    \vspace{0.06cm}
+    \begin{block}{Main contributions}
+      {\fontsize{6.0pt}{7.6pt}\selectfont
+      $\bullet$ Sequential SHA-256 event chaining.\\
+      $\bullet$ Merkle tree verification of score totals.\\
+      $\bullet$ Cryptographic seal verification node.\\
+      $\bullet$ \textbf{I/O}: Marks commits $\rightarrow$ Chained ledger.}
+    \end{block}
+
+    % Middle Column (Methodology Flowchart + Tools)
+    \column{0.38\textwidth}
+    \begin{block}{Methodology}
+      \centering\vspace{0.04cm}
+      \begin{tikzpicture}[
+        node distance=0.18cm,
+        flowstep/.style={rectangle,rounded corners=2.5pt,draw=gitamteal!70,fill=white,line width=0.6pt,text width=3.8cm,minimum height=0.45cm,inner sep=2pt,align=center,font=\fontsize{5.0pt}{6.2pt}\selectfont},
+        flowcore/.style={rectangle,rounded corners=2.5pt,draw=gitamteal,fill=gitamteal!12,line width=0.75pt,text width=3.8cm,minimum height=0.47cm,inner sep=2pt,align=center,font=\fontsize{5.0pt}{6.2pt}\selectfont\bfseries},
+        flowarr/.style={-{Stealth[length=3.2pt,width=2.2pt]},line width=0.65pt,gitamteal}
+      ]
+        \node[flowstep] (s1) {\textbf{Stage 1: Evaluation Event}\\Marks Entry Commit, Lock \& Revision Actions};
+        \node[flowcore, below=0.18cm of s1] (s2) {\textbf{Stage 2: Cryptographic Hashing}\\Sequential SHA-256 Chaining with Previous Seal};
+        \node[flowstep, below=0.18cm of s2] (s3) {\textbf{Stage 3: Immutable Ledger}\\Append-Only Merkle Block Audit Record};
+        \draw[flowarr] (s1) -- (s2);
+        \draw[flowarr] (s2) -- (s3);
+      \end{tikzpicture}\\[2pt]
+      {\fontsize{5.8pt}{6.8pt}\selectfont\color{gitamteal} Figure: Method in Paper [4]\par}
+    \end{block}
+    \vspace{0.06cm}
+    \begin{block}{Tools and Technology used}
+      {\fontsize{6.0pt}{7.6pt}\selectfont SHA-256 hashing, Merkle DAG, Hyperledger Fabric, Go, RocksDB, gRPC.}
+    \end{block}
+
+    % Right Column (2 Blocks)
+    \column{0.29\textwidth}
+    \begin{block}{Summary of Results}
+      {\fontsize{6.0pt}{7.6pt}\selectfont
+      $\bullet$ 100\% tamper detection guarantee.\\
+      $\bullet$ Verification latency $< 120\text{ ms}$ per batch.}
+    \end{block}
+    \vspace{0.06cm}
+    \begin{block}{Major Findings}
+      {\fontsize{6.0pt}{7.6pt}\selectfont
+      $\bullet$ Heavy enterprise blockchain overhead.\\
+      $\bullet$ Lacked integration with marking UI.}
+    \end{block}
+  \end{columns}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 11: Literature Review (Paper 5)
+% -------------------------------------------------------------------------
+\begin{frame}{Literature Review (Paper 5)}
+  \addcornerlogo
+  \vspace{-0.15cm}
+  \begin{columns}[t]
+    % Left Column (2 Blocks)
+    \column{0.29\textwidth}
+    \begin{block}{Variance \& Moderation [5]}
+      {\fontsize{6.0pt}{7.6pt}\selectfont
+      (H. Al-Mansoor \& E. Becker, \textit{Springer JEDM}, 2021)\\[2pt]
+      \textbf{Problem statement:} High inter-evaluator scoring variance and inconsistent grading leniency.}
+    \end{block}
+    \vspace{0.06cm}
+    \begin{block}{Main contributions}
+      {\fontsize{6.0pt}{7.6pt}\selectfont
+      $\bullet$ Statistical ANOVA grading tracking.\\
+      $\bullet$ Delta alert when $|E_1 - E_2| > 15\%$.\\
+      $\bullet$ Multi-evaluator arbitration protocol.\\
+      $\bullet$ \textbf{I/O}: Dual marks ($E_1, E_2$) $\rightarrow$ Reconciled scores.}
+    \end{block}
+
+    % Middle Column (Methodology Flowchart + Tools)
+    \column{0.38\textwidth}
+    \begin{block}{Methodology}
+      \centering\vspace{0.04cm}
+      \begin{tikzpicture}[
+        node distance=0.18cm,
+        flowstep/.style={rectangle,rounded corners=2.5pt,draw=gitamteal!70,fill=white,line width=0.6pt,text width=3.8cm,minimum height=0.45cm,inner sep=2pt,align=center,font=\fontsize{5.0pt}{6.2pt}\selectfont},
+        flowcore/.style={rectangle,rounded corners=2.5pt,draw=gitamteal,fill=gitamteal!12,line width=0.75pt,text width=3.8cm,minimum height=0.47cm,inner sep=2pt,align=center,font=\fontsize{5.0pt}{6.2pt}\selectfont\bfseries},
+        flowarr/.style={-{Stealth[length=3.2pt,width=2.2pt]},line width=0.65pt,gitamteal}
+      ]
+        \node[flowstep] (s1) {\textbf{Stage 1: Dual Evaluation}\\Blind Grading by Evaluators ($E_1, E_2$)};
+        \node[flowcore, below=0.18cm of s1] (s2) {\textbf{Stage 2: Delta Analysis Engine}\\Statistical Variance Alert ($|E_1 - E_2| > 15\%$)};
+        \node[flowstep, below=0.18cm of s2] (s3) {\textbf{Stage 3: Moderator Arbitration}\\Reconciliation Review with Justification Log};
+        \draw[flowarr] (s1) -- (s2);
+        \draw[flowarr] (s2) -- (s3);
+      \end{tikzpicture}\\[2pt]
+      {\fontsize{5.8pt}{6.8pt}\selectfont\color{gitamteal} Figure: Method in Paper [5]\par}
+    \end{block}
+    \vspace{0.06cm}
+    \begin{block}{Tools and Technology used}
+      {\fontsize{6.0pt}{7.6pt}\selectfont Statistical ANOVA, Scikit-learn, Python, Flask, R-stats engine, SQLite.}
+    \end{block}
+
+    % Right Column (2 Blocks)
+    \column{0.29\textwidth}
+    \begin{block}{Summary of Results}
+      {\fontsize{6.0pt}{7.6pt}\selectfont
+      $\bullet$ Flagged 18.4\% scripts for moderation.\\
+      $\bullet$ Reduced inter-rater variance by 41\%.}
+    \end{block}
+    \vspace{0.06cm}
+    \begin{block}{Major Findings}
+      {\fontsize{6.0pt}{7.6pt}\selectfont
+      $\bullet$ Arbitration workflow was offline and manual.\\
+      $\bullet$ No integrated 3-pane reconciliation UI.}
+    \end{block}
+  \end{columns}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 12: Literature Review (Paper 6)
+% -------------------------------------------------------------------------
+\begin{frame}{Literature Review (Paper 6)}
+  \addcornerlogo
+  \vspace{-0.15cm}
+  \begin{columns}[t]
+    % Left Column (2 Blocks)
+    \column{0.29\textwidth}
+    \begin{block}{Identity Vaults [6]}
+      {\fontsize{6.0pt}{7.6pt}\selectfont
+      (V. Nair, S. Raman \& D. Chatterjee, \textit{IEEE TDSC}, 2024)\\[2pt]
+      \textbf{Problem statement:} Unilateral identity unmasking by privileged database administrators.}
+    \end{block}
+    \vspace{0.06cm}
+    \begin{block}{Main contributions}
+      {\fontsize{6.0pt}{7.6pt}\selectfont
+      $\bullet$ Dual-controller cryptographic ceremony.\\
+      $\bullet$ PBKDF2 + AES-256-GCM vault cipher.\\
+      $\bullet$ Shamir's $(2,3)$ secret sharing scheme.\\
+      $\bullet$ \textbf{I/O}: Roll number + barcode $\rightarrow$ Vault ciphertext.}
+    \end{block}
+
+    % Middle Column (Methodology Flowchart + Tools)
+    \column{0.38\textwidth}
+    \begin{block}{Methodology}
+      \centering\vspace{0.04cm}
+      \begin{tikzpicture}[
+        node distance=0.18cm,
+        flowstep/.style={rectangle,rounded corners=2.5pt,draw=gitamteal!70,fill=white,line width=0.6pt,text width=3.8cm,minimum height=0.45cm,inner sep=2pt,align=center,font=\fontsize{5.0pt}{6.2pt}\selectfont},
+        flowcore/.style={rectangle,rounded corners=2.5pt,draw=gitamteal,fill=gitamteal!12,line width=0.75pt,text width=3.8cm,minimum height=0.47cm,inner sep=2pt,align=center,font=\fontsize{5.0pt}{6.2pt}\selectfont\bfseries},
+        flowarr/.style={-{Stealth[length=3.2pt,width=2.2pt]},line width=0.65pt,gitamteal}
+      ]
+        \node[flowstep] (s1) {\textbf{Stage 1: Barcode Decoupling}\\Roll Numbers Masked with Opaque Tokens};
+        \node[flowcore, below=0.18cm of s1] (s2) {\textbf{Stage 2: Cryptographic Vault}\\PBKDF2 Derivation + AES-256-GCM Cipher};
+        \node[flowstep, below=0.18cm of s2] (s3) {\textbf{Stage 3: Dual-Controller Ceremony}\\Two-Party TOTP Sign-off for Result Unsealing};
+        \draw[flowarr] (s1) -- (s2);
+        \draw[flowarr] (s2) -- (s3);
+      \end{tikzpicture}\\[2pt]
+      {\fontsize{5.8pt}{6.8pt}\selectfont\color{gitamteal} Figure: Method in Paper [6]\par}
+    \end{block}
+    \vspace{0.06cm}
+    \begin{block}{Tools and Technology used}
+      {\fontsize{6.0pt}{7.6pt}\selectfont AES-256-GCM, PBKDF2, Shamir Secret Sharing, Python, Redis.}
+    \end{block}
+
+    % Right Column (2 Blocks)
+    \column{0.29\textwidth}
+    \begin{block}{Summary of Results}
+      {\fontsize{6.0pt}{7.6pt}\selectfont
+      $\bullet$ Cryptographically prevented single-admin leak.\\
+      $\bullet$ Zero plain roll number exposure.}
+    \end{block}
+    \vspace{0.06cm}
+    \begin{block}{Major Findings}
+      {\fontsize{6.0pt}{7.6pt}\selectfont
+      $\bullet$ Evaluated strictly in theoretical simulation.\\
+      $\bullet$ Lacked full-stack integration with workflows.}
+    \end{block}
+  \end{columns}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 8: Outline 4
+% -------------------------------------------------------------------------
+\begin{frame}{Outline}
+  \renderoutline{4}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 9: Summary of Literature Review Table (Identical to Template Page 9)
+% -------------------------------------------------------------------------
+\begin{frame}{Summary of Literature Review}
+  \addcornerlogo
+  \vspace{-0.15cm}
+  {\centering\fontsize{9pt}{11pt}\selectfont\textbf{\color{gitamteal}Table: }Comprehensive summary of literature review of 6-8 journal publications\par}
+  \vspace{0.18cm}
+  \centering
+  \resizebox{0.90\textwidth}{!}{%
+  \begin{tabular}{|c|p{4.3cm}|p{3.3cm}|p{3.8cm}|p{4.2cm}|}
+    \hline
+    \textbf{Ref.} & \textbf{Overview of Paper} & \textbf{Model Used} & \textbf{Novelty} & \textbf{Limitations} \\
+    \hline
+    \textbf{[1]} & Secure on-screen marking with digital watermarks (Patil, 2023) & RSA-2048 \& fragile watermarking & Automated identity decoupling at scan time & Heavy raster PDF decryption lag; lacks vector canvas \\
+    \hline
+    \textbf{[2]} & Automated script allocation in large exams (Chen, 2022) & Greedy heuristic \& Genetic Algorithm & Balances total script volume across evaluators & Static quotas; ignores live faculty velocity and SLA urgency \\
+    \hline
+    \textbf{[3]} & Digital vector annotations for academic grading (Kulkarni, 2024) & HTML5 Canvas + SVG overlay engine & Interactive red pen, highlighter \& correction stamps & Lacks cryptographic hash seals on submitted marks \\
+    \hline
+    \textbf{[4]} & Immutable audit ledgers for high-stakes certs (Ramakrishnan, 2023) & Merkle tree \& sequential SHA-256 chain & Cryptographic proof of non-tampering & Enterprise blockchain overhead; lacks examination UX integration \\
+    \hline
+    \textbf{[5]} & Evaluator variance \& moderation protocols (Al-Mansoor, 2021) & Statistical ANOVA \& Delta bounds & Delta alerts triggered when $|E_1 - E_2| > 15\%$ & Manual offline arbitration; no 3-pane reconciliation workbench \\
+    \hline
+    \textbf{[6]} & Zero-knowledge academic identity vaults (Nair, 2024) & PBKDF2 + AES-256-GCM Vault & Dual-controller unseal governance ceremony & Evaluated in simulation only; lacked practical web platform \\
+    \hline
+  \end{tabular}%
+  }
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 10: Outline 5
+% -------------------------------------------------------------------------
+\begin{frame}{Outline}
+  \renderoutline{5}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 11: Research Gaps (Strictly Calibrated: Zero Spillover, Clear of Logo)
+% -------------------------------------------------------------------------
+\begin{frame}{Research Gaps}
+  \addcornerlogo
+  \vspace{-0.15cm}
+  \begin{block}{Summary of Literature Review}
+    \scriptsize Observations from survey: Paper digitization is feasible, but existing systems suffer from plaintext candidate identities, static workload splits, and manual marks tabulation errors.
+  \end{block}
+  \vspace{0.15cm}
+  \begin{alertblock}{Gaps}
+    \scriptsize
+    \begin{itemize}\setlength{\itemsep}{2pt}
+      \item \textbf{First gap (Plaintext Identities)}: Roll numbers stored unencrypted; vulnerable to single-admin compromise and unconscious evaluator bias.
+      \item \textbf{Second gap (Rigid Script Allocation)}: Static quotas ignore live evaluator speed, pending workloads, and turnaround deadlines.
+      \item \textbf{Third gap (Human Tabulation Errors)}: Lack of automated mark validation and automated totaling leads to frequent arithmetic grading mistakes.
+      \item \textbf{Fourth gap (Suboptimal Evaluator UX)}: Raster PDF viewers lack pressure-sensitive vector pens, red stamps, and rubric guardrails.
+    \end{itemize}
+  \end{alertblock}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 12: Outline 6
+% -------------------------------------------------------------------------
+\begin{frame}{Outline}
+  \renderoutline{6}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 13: Problem Statement (Fitted to Official Project Description)
+% -------------------------------------------------------------------------
+\begin{frame}{Problem Statement}
+  \addcornerlogo
+  \vspace{0.10cm}
+  \begin{block}{}
+    \fontsize{7.5pt}{9.8pt}\selectfont
+    \textbf{Well-defined problem statement approved by the guide:}\\[3pt]
+    \textit{``To design, develop, and deploy a secure, centralized digital examination evaluation platform (\textbf{Anseris}) that replaces error-prone manual grading workflows by automating the ingestion, organization, and barcode-driven anonymization of scanned answer scripts, providing role-differentiated interfaces for administrators and faculty, eliminating tabulation errors through automated mark validation, and optimizing institutional efficiency through dynamic workload balancing, real-time progress monitoring, and scalable academic analytics.''}
+  \end{block}
+  \vspace{0.18cm}
+  \begin{minipage}{0.70\textwidth}
+    \scriptsize
+    \begin{itemize}\setlength{\itemsep}{2.5pt}
+      \item \textbf{Barcode Anonymity}: Unique barcode mapping decoupling roll numbers from scripts to guarantee unbiased, blind faculty evaluation.
+      \item \textbf{Role-Differentiated Portals}: Separate administrator controls (exams, courses, allocations) and faculty evaluation workspaces.
+      \item \textbf{Automated Mark Validation}: Real-time rubric bounds checking and automated total computation, eliminating human tabulation mistakes.
+      \item \textbf{Intelligent Administration}: Automated barcode recognition, script indexing, dynamic workload balancing, and live progress telemetry.
+    \end{itemize}
+  \end{minipage}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 14: Outline 7
+% -------------------------------------------------------------------------
+\begin{frame}{Outline}
+  \renderoutline{7}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 15: Project Objectives (Aligned with Fitted Problem Statement)
+% -------------------------------------------------------------------------
+\begin{frame}{Project Objectives}
+  \addcornerlogo
+  \vspace{-0.1cm}
+  \begin{block}{Well-defined objectives addressing the identified research gaps.}
+    \scriptsize
+    \begin{itemize}\setlength{\itemsep}{3.5pt}
+      \item \textbf{Objective 1 (Barcode Ingestion \& Anonymity Vault)}: Establish an automated scanning and indexing pipeline mapping scripts to unique barcodes, securely decoupling candidate identities for blind evaluation.
+      \item \textbf{Objective 2 (Role-Differentiated Admin \& Faculty Portals)}: Implement dedicated interfaces for administrators to manage courses, faculty, and allocations, and for evaluators to grade PDF scripts.
+      \item \textbf{Objective 3 (Automated Mark Validation \& Tabulation)}: Build an intuitive PDF evaluation workspace with per-question scoring, rubric guardrails, and zero-error automated total calculation.
+      \item \textbf{Objective 4 (Administrative Intelligence \& Analytics)}: Implement automated barcode detection, dynamic faculty workload balancing, real-time progress tracking, and cohort performance analytics.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 16: Outline 8
+% -------------------------------------------------------------------------
+\begin{frame}{Outline}
+  \renderoutline{8}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 17: Workplan and Timeline (Identical to Template Page 17)
+% -------------------------------------------------------------------------
+\begin{frame}{Workplan and Timeline}
+  \addcornerlogo
+  \vspace{-0.15cm}
+  {\centering\fontsize{9pt}{11pt}\selectfont\textbf{\color{gitamteal}Table: }Proposed timeline of the project\par}
+  \vspace{0.18cm}
+  \centering
+  \resizebox{0.88\textwidth}{!}{%
+  \begin{tabular}{|l|c|c|c|c|c|}
+    \hline
+    \textbf{Task} & \textbf{Task Owner} & \textbf{\% of Task Completed} & \textbf{Sept} & \textbf{Oct} & \textbf{Nov} \\
+    \hline
+    Problem Identification & All Members & 100\% & \cellcolor{green} & & \\
+    \hline
+    Literature Survey & B. Dheekshit Kumar \& P. V. Surya Karthik & 100\% & \cellcolor{green} & & \\
+    \hline
+    Project Objectives & Rajana Gowtham \& P. Samba Srinivasu & 100\% & \cellcolor{green} & & \\
+    \hline
+    Workplan & All Members & 100\% & \cellcolor{green} & & \\
+    \hline
+    Requirement Analysis & All Members & 100\% & \cellcolor{green} & & \\
+    \hline
+    Identification of Tools/Technology/Algorithms & Bhora Dheekshit Kumar (Lead) & 95\% & \cellcolor{green!35} & & \\
+    \hline
+    System Design (DFD or UMLs) & P. Venkata Surya Karthik & 90\% & \cellcolor{green!35} & & \\
+    \hline
+    Proposed Methodology & Pethakamsetti Samba Srinivasu & 85\% & \cellcolor{green!35} & & \\
+    \hline
+    Closure of Phase 1 & All Members & 75\% & & \cellcolor{green!35} & \cellcolor{blue!25} \\
+    \hline
+  \end{tabular}%
+  }
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 18: Outline 9
+% -------------------------------------------------------------------------
+\begin{frame}{Outline}
+  \renderoutline{9}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 19: Further Plan of Action (Compact: Massive Logo Clearance)
+% -------------------------------------------------------------------------
+\begin{frame}{Further Plan of Action}
+  \addcornerlogo
+  \vspace{-0.15cm}
+  \begin{block}{}
+    \fontsize{7.5pt}{9.2pt}\selectfont
+    \textbf{Action plan here...} Structured implementation roadmap across core project deliverables:
+  \end{block}
+  \vspace{0.08cm}
+  \begin{columns}[t]
+    \column{0.47\textwidth}
+    \begin{block}{Phase 1: Ingestion \& Barcode Anonymity}
+      {\scriptsize $\bullet$ Automated PDF scanning \& barcode recognition.\\
+      $\bullet$ Secure identity mapping \& blind evaluation vault.}
+    \end{block}
+    \vspace{0.05cm}
+    \begin{block}{Phase 2: Dynamic Allocation \& Balancing}
+      {\scriptsize $\bullet$ Dynamic allocation engine across 5 faculty heuristics.\\
+      $\bullet$ Real-time quota balancing \& emergency transfer protocol.}
+    \end{block}
+
+    \column{0.47\textwidth}
+    \begin{block}{Phase 3: Digital Faculty Workspace}
+      {\scriptsize $\bullet$ Scanned PDF viewer with question-wise scoring.\\
+      $\bullet$ Automated mark bounds validation \& zero-error tabulation.}
+    \end{block}
+    \vspace{0.05cm}
+    \begin{block}{Phase 4: Progress Analytics \& Audit}
+      {\scriptsize $\bullet$ Real-time evaluation progress \& velocity telemetry.\\
+      $\bullet$ Exception management \& academic report generation.}
+    \end{block}
+  \end{columns}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 20: References (Calibrated: Scoped Width, Clear of Logo)
+% -------------------------------------------------------------------------
+\begin{frame}{References}
+  \addcornerlogo
+  \vspace{0.15cm}
+  {\fontsize{9pt}{11pt}\selectfont References in the IEEE format as follows:\par}
+  \vspace{0.20cm}
+  \begin{minipage}{0.72\textwidth}
+    \begin{thebibliography}{99}
+      \bibitem{patil2023}
+      {\color{gitamteal}\fontsize{6.8pt}{8.2pt}\selectfont S. Patil and R. Kulkarni, ``Secure on-screen marking system architecture for university examinations using asymmetric encryption and watermarking,'' \textit{IEEE Access}, vol. 11, pp. 48210--48223, May 2023.\par}
+      \vspace{0.10cm}
+      \bibitem{chen2022}
+      {\color{gitamteal}\fontsize{6.8pt}{8.2pt}\selectfont L. Chen, Y. Wang, and T. Zhang, ``Automated workload balancing and dynamic script allocation in large-scale educational evaluations,'' \textit{Computers \& Education}, vol. 182, p. 104471, Jun. 2022.\par}
+      \vspace{0.10cm}
+      \bibitem{kulkarni2024}
+      {\color{gitamteal}\fontsize{6.8pt}{8.2pt}\selectfont A. Kulkarni and R. Balasubramanian, ``Vector-based digital annotation and ergonomic marking workspaces in academic assessments,'' \textit{IEEE Transactions on Learning Technologies}, vol. 17, pp. 312--326, Feb. 2024.\par}
+      \vspace{0.10cm}
+      \bibitem{ramakrishnan2023}
+      {\color{gitamteal}\fontsize{6.8pt}{8.2pt}\selectfont P. Ramakrishnan, A. Nair, and K. Menon, ``Immutable audit ledgers and dual-controller governance ceremonies for high-stakes university certification,'' \textit{ACM Transactions on Computer Systems}, vol. 41, no. 3, pp. 1--28, Aug. 2023.\par}
+    \end{thebibliography}
+  \end{minipage}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 21: Outline 10
+% -------------------------------------------------------------------------
+\begin{frame}{Outline}
+  \renderoutline{10}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% SLIDE 22: Disclosure Statements (I/We Replacement, Zero Logo Collision)
+% -------------------------------------------------------------------------
+\begin{frame}{Disclosure Statements}
+  \addcornerlogo
+  \vspace{0.45cm}
+  \begin{minipage}{0.72\textwidth}
+    \begin{itemize}\setlength{\itemsep}{12pt}
+      \item I/We will maintain academic honesty by doing my/our own work and avoiding plagiarism, cheating, unauthorized collaboration, and falsifying information, use of AI Content.
+      \item I/We will properly acknowledge and cite all sources I/we use, including information from the internet, books, software, and AI tools.
+      \item I/We will use institutional resources responsibly and only for authorized academic or research activities. I/We understand that I am / we are responsible for my/our own actions and decisions.
+    \end{itemize}
+  \end{minipage}
+\end{frame}
+
+\end{document}

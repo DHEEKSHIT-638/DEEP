@@ -1,0 +1,79 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Boadilla}
+% 1. Define custom color using RGB values
+\definecolor{MyUnivGreen}{RGB}{0, 115, 103}
+
+% 2. Force the entire Beamer structure to use this color
+\usecolortheme[named=MyUnivGreen]{structure}
+\usefonttheme{serif}
+\usepackage{cite}
+\usepackage[table]{xcolor} % Required for table coloring
+\usepackage{graphicx,xcolor}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+
+\logo{\includegraphics[width=3.5cm, keepaspectratio]{images/logo/school_logo.png}}
+
+\AtBeginSection[]{ 
+    \begin{frame}{Outline} 
+        \tableofcontents[currentsection] 
+    \end{frame} }
+
+\title[Capstone Project Introduction]{Review 2\\PROJ2999 Capstone Project Introduction}
+\subtitle{\textbf{G-Eval: Digital Examination Evaluation Platform with Barcode Anonymization \& Dynamic Allocation}}
+\author[Team No. 12]{
+    \textbf{Bhora Dheekshit Kumar} (2023000638) \quad \textbf{P. Venkata Surya Karthik} (2023000532)\\[2pt]
+    \textbf{Rajana Gowtham} (2023000851) \quad \textbf{Pethakamsetti Samba Srinivasu} (2023001803)\\[4pt]
+    \small \textbf{Project Guide:} Dr. P. Chandra Sekhar, Associate Professor
+}
+\institute[GSCSE, GITAM]{Department of Computer Science and Systems Engineering\\GITAM School of CSE\\GITAM Deemed to be University, Visakhapatnam}
+\date[October 2026]{October 31, 2026}
+
+\titlegraphic{\includegraphics[width=4.5cm]{images/logo/school_logo.png}}
+
+\begin{document}
+{\logo{}
+\begin{frame}
+\titlepage
+\end{frame}
+}
+
+\section{Recap of Review 1}
+\input{segments/1_Recap}
+
+\section{Problem Statement and Objectives}
+\input{segments/2_Problem}
+
+\section{Requirement Analysis}
+\input{segments/3_Req}
+
+\section{Identification of tools/technology/algorithms}
+\input{segments/4_Tech}
+
+\section{Proposed Methodology}
+\input{segments/5_Method}
+
+\section{Project Workflow}
+\input{segments/6_Flow}
+
+\section{Data Flow or Use Case Diagram}
+\input{segments/7_DFD}
+
+\section{Conclusion}
+\input{segments/8_conclude}
+
+\section{Action Plan}
+\input{segments/9_time}
+
+\section*{References}
+\begin{frame}
+    \frametitle{References}
+    \fontsize{7.5pt}{9.2pt}\selectfont
+    \bibliographystyle{ieeetr}
+    \bibliography{ref}
+\end{frame}
+
+\section{Disclosure Statements}
+\input{segments/10_disclosure}
+
+\end{document}

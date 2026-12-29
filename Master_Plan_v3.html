@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Digital Examination Evaluation Platform — Unified Master Plan v3.0</title>
+<style>
+  :root {
+    --primary: #12365e; --secondary: #1d4e89; --accent: #2f80ed;
+    --dark: #111827; --gray: #6b7280; --border: #d1d5db;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Arial, Helvetica, sans-serif; color: var(--dark); line-height: 1.55; font-size: 14px; background: #fff; }
+  .page { width: 210mm; min-height: 297mm; margin: 0 auto; padding: 18mm 16mm; page-break-after: always; }
+  .cover { display: flex; align-items: center; justify-content: center; text-align: center; background: linear-gradient(135deg, #f8fbff 0%, #eef4fb 100%); }
+  .cover-inner { max-width: 162mm; }
+  .cover-badge { display: inline-block; padding: 8px 14px; border: 1px solid #bfd3ea; border-radius: 999px; color: var(--secondary); background: #fff; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 26px; }
+  .cover h1 { font-size: 33px; line-height: 1.2; color: var(--primary); margin-bottom: 16px; }
+  .cover h2 { font-size: 18px; font-weight: 500; color: var(--secondary); margin-bottom: 26px; }
+  .cover p { color: #374151; font-size: 13.5px; max-width: 150mm; margin: 0 auto 32px auto; }
+  .cover-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .meta-box { background: #fff; border: 1px solid #dbeafe; border-radius: 10px; padding: 13px 12px; text-align: left; }
+  .meta-label { font-size: 11px; color: var(--gray); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+  .meta-value { font-size: 13.5px; font-weight: 600; color: var(--primary); }
+  .section-label { color: var(--accent); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 8px; }
+  h1.section-title { font-size: 24px; color: var(--primary); margin-bottom: 8px; padding-bottom: 10px; border-bottom: 2px solid #dbeafe; }
+  .section-subtitle { color: var(--gray); font-size: 14px; margin-bottom: 20px; }
+  h2 { font-size: 17px; color: var(--secondary); margin: 20px 0 10px 0; }
+  h3 { font-size: 15px; color: var(--primary); margin: 16px 0 8px 0; }
+  p { margin-bottom: 10px; color: #1f2937; }
+  ul, ol { margin: 0 0 12px 20px; }
+  li { margin-bottom: 6px; color: #1f2937; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 16px 0; font-size: 12.5px; }
+  th, td { border: 1px solid var(--border); padding: 8px 9px; vertical-align: top; text-align: left; }
+  th { background: #eef4fa; color: var(--primary); font-weight: 700; }
+  tr:nth-child(even) td { background: #fbfdff; }
+  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin: 14px 0; }
+  .card { border: 1px solid #dbe3ec; border-radius: 12px; padding: 13px; background: #fff; }
+  .card.full { grid-column: 1 / -1; }
+  .card h3 { margin-top: 0; }
+  .callout { background: #f8fbff; border-left: 4px solid var(--accent); padding: 12px 14px; border-radius: 0 10px 10px 0; margin: 14px 0; }
+  .callout.warning { background: #fffbeb; border-left-color: #d97706; }
+  .callout.success { background: #f0fdf4; border-left-color: #16a34a; }
+  .flow-box { background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 12px; padding: 15px; font-family: Consolas, Monaco, monospace; font-size: 12.5px; white-space: pre-wrap; line-height: 1.6; margin: 12px 0 16px 0; }
+  .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; margin-right: 4px; }
+  .badge.blue { background: #dbeafe; color: #1d4ed8; }
+  .badge.green { background: #dcfce7; color: #166534; }
+  .badge.amber { background: #fef3c7; color: #92400e; }
+  .badge.purple { background: #ede9fe; color: #6d28d9; }
+  .badge.red { background: #fee2e2; color: #b91c1c; }
+  .badge.gray { background: #f3f4f6; color: #374151; }
+  .toc-item { display: flex; gap: 12px; padding: 7px 0; border-bottom: 1px dashed #dbe3ec; color: #1f2937; text-decoration: none; font-size: 13.5px; }
+  .toc-number { font-weight: 700; color: var(--secondary); min-width: 30px; }
+  .footer-note { margin-top: 22px; font-size: 12px; color: var(--gray); border-top: 1px solid #e5e7eb; padding-top: 10px; }
+  .mono { font-family: Consolas, Monaco, monospace; font-size: 12px; }
+  @media print {
+    body { background: #fff; }
+    .page { width: auto; min-height: auto; margin: 0; padding: 0; page-break-after: always; }
+    a { text-decoration: none; color: inherit; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="page cover">
+  <div class="cover-inner">
+    <div class="cover-badge">Unified Capstone Master Plan</div>
+    <h1>Digital Examination Evaluation Platform</h1>
+    <h2>Secure Script Allocation • Anonymous Evaluation • Academic Analytics<br/>Unified Master Architecture Plan</h2>
+    <p>
+      Version 3.0 consolidates the four candidate plans into one final, buildable blueprint.
+      It uses the Reference-Aligned Architecture Blueprint as the backbone, merges the benchmark
+      details, team and integration discipline, and advanced analytics scope from the companion plans,
+      and resolves all stack conflicts into a single 100% free and open-source architecture.
+    </p>
+    <div class="cover-meta">
+      <div class="meta-box"><div class="meta-label">Document Type</div><div class="meta-value">Unified Master Plan (Final)</div></div>
+      <div class="meta-box"><div class="meta-label">Version</div><div class="meta-value">3.0 Consolidated</div></div>
+      <div class="meta-box"><div class="meta-label">Architecture</div><div class="meta-value">FastAPI Modular Monolith</div></div>
+      <div class="meta-box"><div class="meta-label">Licensing</div><div class="meta-value">100% Free and Open Source</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TOC -->
+<section class="page">
+  <div class="section-label">Contents</div>
+  <h1 class="section-title">Table of Contents</h1>
+  <a class="toc-item" href="#s1"><span class="toc-number">1</span><span>Executive Summary and Consolidation Sources</span></a>
+  <a class="toc-item" href="#s2"><span class="toc-number">2</span><span>Reference Platform Benchmark and Feature Decisions</span></a>
+  <a class="toc-item" href="#s3"><span class="toc-number">3</span><span>Architecture Objectives and Design Principles</span></a>
+  <a class="toc-item" href="#s4"><span class="toc-number">4</span><span>Scope, Boundary and Deliberate Exclusions</span></a>
+  <a class="toc-item" href="#s5"><span class="toc-number">5</span><span>High-Level Architecture</span></a>
+  <a class="toc-item" href="#s6"><span class="toc-number">6</span><span>Free / Open-Source Technology Stack (Final)</span></a>
+  <a class="toc-item" href="#s7"><span class="toc-number">7</span><span>User Roles and Access Boundaries</span></a>
+  <a class="toc-item" href="#s8"><span class="toc-number">8</span><span>Core Functional Modules</span></a>
+  <a class="toc-item" href="#s9"><span class="toc-number">9</span><span>End-to-End Working Flow</span></a>
+  <a class="toc-item" href="#s10"><span class="toc-number">10</span><span>Barcode, Anonymous Mapping and Integrity Sealing</span></a>
+  <a class="toc-item" href="#s11"><span class="toc-number">11</span><span>Scan Center and Script Processing Pipeline</span></a>
+  <a class="toc-item" href="#s12"><span class="toc-number">12</span><span>Allocation, Schedules and Cycles</span></a>
+  <a class="toc-item" href="#s13"><span class="toc-number">13</span><span>Question Paper Structure, Sections and MCQ Model</span></a>
+  <a class="toc-item" href="#s14"><span class="toc-number">14</span><span>Faculty Evaluation Workspace</span></a>
+  <a class="toc-item" href="#s15"><span class="toc-number">15</span><span>Review, Moderation and Revaluation</span></a>
+  <a class="toc-item" href="#s16"><span class="toc-number">16</span><span>Admin Console, Freeze Workflow and Analytics</span></a>
+  <a class="toc-item" href="#s17"><span class="toc-number">17</span><span>Result Publication and Secure Decoding</span></a>
+  <a class="toc-item" href="#s18"><span class="toc-number">18</span><span>AI and Document Intelligence Architecture</span></a>
+  <a class="toc-item" href="#s19"><span class="toc-number">19</span><span>Data Architecture</span></a>
+  <a class="toc-item" href="#s20"><span class="toc-number">20</span><span>API Architecture and Integration Contract</span></a>
+  <a class="toc-item" href="#s21"><span class="toc-number">21</span><span>Evaluation State Machine</span></a>
+  <a class="toc-item" href="#s22"><span class="toc-number">22</span><span>Security Architecture</span></a>
+  <a class="toc-item" href="#s23"><span class="toc-number">23</span><span>Deployment Architecture</span></a>
+  <a class="toc-item" href="#s24"><span class="toc-number">24</span><span>Screens and UI Views During Build</span></a>
+  <a class="toc-item" href="#s25"><span class="toc-number">25</span><span>Four-Member Ownership and Merge Plan</span></a>
+  <a class="toc-item" href="#s26"><span class="toc-number">26</span><span>Development Roadmap</span></a>
+  <a class="toc-item" href="#s27"><span class="toc-number">27</span><span>Definition of Done</span></a>
+  <a class="toc-item" href="#s28"><span class="toc-number">28</span><span>Advanced and Future Scope</span></a>
+  <a class="toc-item" href="#s29"><span class="toc-number">29</span><span>No Paid Component Policy</span></a>
+  <div class="footer-note">Version 3.0 — final consolidated capstone blueprint. Print-to-PDF master document.</div>
+</section>
+
+<!-- 1 EXEC SUMMARY -->
+<section class="page" id="s1">
+  <div class="section-label">Section 01</div>
+  <h1 class="section-title">Executive Summary and Consolidation Sources</h1>
+  <div class="section-subtitle">What this plan is, and what each source plan contributed</div>
+
+  <p>
+    The platform converts scanned examination answer scripts into securely managed, anonymously evaluable
+    digital work items, routes them to authorized faculty through deadline-driven schedules, records
+    controlled evaluation activity with full auditability, enforces review and freeze gates, and produces
+    operational and academic analytics — using only free and open-source components.
+  </p>
+
+  <h2>1.1 Consolidation Decision Record</h2>
+  <table>
+    <thead><tr><th style="width:30%;">Source Plan</th><th style="width:22%;">Role in v3.0</th><th>What Was Taken</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Architecture Blueprint v2.0</strong></td><td><span class="badge green">BACKBONE</span></td><td>Modular monolith architecture, review/moderation/revaluation lifecycle, evaluation state machine, AI boundary rules, role model, roadmap with exit conditions, definition of done.</td></tr>
+      <tr><td><strong>Architecture Plan v1.1</strong></td><td><span class="badge blue">BENCHMARK LAYER</span></td><td>Reference-app feature benchmark, schedules with deadlines, freeze workflow details, MCQ and sections model, automatic hidden identity pages, page summary rules, no-paid policy table.</td></tr>
+      <tr><td><strong>Project Plan (MD)</strong></td><td><span class="badge blue">EXECUTION LAYER</span></td><td>Fairness-justified 4-member split with DB-table ownership, deliberate exclusions list, contract-first merge rules, weekly integration sprints, demo script strategy.</td></tr>
+      <tr><td><strong>AutoGradEx Plan</strong></td><td><span class="badge purple">STRENGTH LAYER</span></td><td>SHA-256 integrity sealing adopted into core security; vector annotation stamps and page-heatmap concept adopted; OBE/Bloom's/IRT/dual-blind analytics moved to labeled Advanced/Future Scope.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>1.2 Conflicts Resolved</h2>
+  <ul>
+    <li><strong>Backend:</strong> Node/Express vs Django vs FastAPI → <strong>FastAPI</strong> chosen (async I/O for scan jobs, automatic OpenAPI contract generation, single Python ecosystem with the CV/OCR worker).</li>
+    <li><strong>Scope:</strong> AutoGradEx enterprise features → reclassified as future scope to protect semester feasibility.</li>
+    <li><strong>AI policy:</strong> free-tier external LLM APIs (from the MD plan) → rejected; replaced with local/open-source or rule-based assistance only.</li>
+    <li><strong>Hosting:</strong> free-tier cloud hosting → replaced with self-hosted / local Docker deployment to keep the demo fully offline-capable.</li>
+  </ul>
+
+  <h2>1.3 Guiding Pillars</h2>
+  <div class="card-grid">
+    <div class="card"><h3>Anonymity by Design</h3><p>Faculty see only opaque barcode Script IDs. Identity pages are hidden automatically. Mapping is encrypted and resolved only at authorized result publication.</p></div>
+    <div class="card"><h3>Faculty Control of Marks</h3><p>AI assists logistics, retrieval and monitoring. Final marks are always entered, confirmed and submitted by faculty, validated server-side.</p></div>
+    <div class="card"><h3>Exception-Safe Automation</h3><p>Every automated decision (barcode split, identity hide, allocation suggestion) has a visible human exception path.</p></div>
+    <div class="card"><h3>Built to Demo End-to-End</h3><p>Scoped so the full journey — scan → allocate → evaluate → review → freeze → publish → analyze — works live in the viva.</p></div>
+  </div>
+</section>
+
+<!-- 2 BENCHMARK -->
+<section class="page" id="s2">
+  <div class="section-label">Section 02</div>
+  <h1 class="section-title">Reference Platform Benchmark and Feature Decisions</h1>
+  <div class="section-subtitle">University Evaluator App features: adopted as-is, adopted improved, or replaced</div>
+
+  <h2>2.1 Evaluator Workspace</h2>
+  <table>
+    <thead><tr><th style="width:36%;">Reference Feature</th><th style="width:18%;">Decision</th><th>Our Approach</th></tr></thead>
+    <tbody>
+      <tr><td>PDF viewer, page navigation, zoom</td><td><span class="badge green">Covered</span></td><td>PDF.js viewer inside three-zone workspace.</td></tr>
+      <tr><td>Active-time timer (00:01:18)</td><td><span class="badge blue">Adopt</span></td><td>Heartbeat active time, idle-aware, analytics-only.</td></tr>
+      <tr><td>"Saved" autosave chip</td><td><span class="badge blue">Adopt</span></td><td>Visible Saved indicator with draft autosave.</td></tr>
+      <tr><td>Running score chip</td><td><span class="badge green">Covered</span></td><td>Server-validated total, live client preview.</td></tr>
+      <tr><td>Corrected counter (2/25 corrected)</td><td><span class="badge blue">Adopt</span></td><td>Question progress counter per script.</td></tr>
+      <tr><td>Question Paper toggle</td><td><span class="badge blue">Adopt</span></td><td>Document navigator pane beside script.</td></tr>
+      <tr><td>Hidden Pages control</td><td><span class="badge amber">Improve</span></td><td>Identity pages auto-hidden at scan time; admin override is audited.</td></tr>
+      <tr><td>Section palette (Short Ans / Very Short Ans / MCQs)</td><td><span class="badge amber">Improve</span></td><td>Formal sections and question types configurable per paper.</td></tr>
+      <tr><td>Flags: For Review / Answered / Not Answered</td><td><span class="badge blue">Adopt</span></td><td>Persisted per-question state; drives review queues.</td></tr>
+      <tr><td>Marks stepper, 0.5 increments</td><td><span class="badge amber">Improve</span></td><td>Configurable step; backend enforces max and increment.</td></tr>
+      <tr><td>Feedback quick templates</td><td><span class="badge amber">Improve</span></td><td>Admin-configurable template library.</td></tr>
+      <tr><td>Scoring Overlay</td><td><span class="badge blue">Adopt</span></td><td>Awarded marks overlaid on linked script pages.</td></tr>
+      <tr><td>Page Summary (Annotated/Visited/Unvisited/Hidden)</td><td><span class="badge amber">Improve</span></td><td>Page-state tracking plus optional all-pages-visited submission rule.</td></tr>
+      <tr><td>Ask Gemini assistant</td><td><span class="badge red">Replace</span></td><td>No external AI APIs. Optional local/rule-based assistant; never assigns marks.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2.2 Schedules and Admin Console</h2>
+  <table>
+    <thead><tr><th style="width:36%;">Reference Feature</th><th style="width:18%;">Decision</th><th>Our Approach</th></tr></thead>
+    <tbody>
+      <tr><td>Schedule cards: progress %, Start/Continue, Closes date</td><td><span class="badge amber">Improve</span></td><td>Schedule entity with deadlines, reminders, overdue flags.</td></tr>
+      <tr><td>Cycle (Primary)</td><td><span class="badge blue">Adopt</span></td><td>PRIMARY, MODERATION, REVALUATION cycles.</td></tr>
+      <tr><td>Reg & Supple, session FN, program metadata</td><td><span class="badge blue">Adopt</span></td><td>Category, session, program fields on exams.</td></tr>
+      <tr><td>Anonymous tokens in admin table</td><td><span class="badge green">Stronger</span></td><td>Barcode tokens; encrypted mapping never reaches evaluator APIs.</td></tr>
+      <tr><td>Search / Grid-Table / Filters / Grouping / Columns</td><td><span class="badge blue">Adopt</span></td><td>All-Evaluations console with saved filters and column control.</td></tr>
+      <tr><td>Statuses: Assigned, Partial, Completed, Frozen</td><td><span class="badge amber">Extend</span></td><td>Full state machine including Under Review and Approved.</td></tr>
+      <tr><td>Freeze All Completed + ready banner</td><td><span class="badge amber">Improve</span></td><td>Bulk freeze + audit + controlled unlock approval path.</td></tr>
+      <tr><td>Columns: Score, Active Time, Pending %, Close Time, Actions</td><td><span class="badge blue">Adopt</span></td><td>Directly included in console.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout success">
+    Capabilities we add beyond the reference platform: Scan Center with exception queue, barcode generation
+    and encrypted mapping import, automatic identity-page hiding, workload-balanced allocation, review /
+    moderation / revaluation workflow, SHA-256 integrity sealing, academic analytics, result export,
+    scanner-operator role, and full audit trail.
+  </div>
+</section>
+
+<!-- 3 OBJECTIVES -->
+<section class="page" id="s3">
+  <div class="section-label">Section 03</div>
+  <h1 class="section-title">Architecture Objectives and Design Principles</h1>
+  <div class="section-subtitle">What the architecture must guarantee</div>
+
+  <table>
+    <thead><tr><th style="width:24%;">Objective</th><th>Architectural Requirement</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Anonymity</strong></td><td>Anonymous evaluation is a first-class security boundary, not a UI convention. Identity pages are hidden and mapping is isolated.</td></tr>
+      <tr><td><strong>Data Integrity</strong></td><td>All final marks are validated and persisted by the backend; client-side validation is only a usability layer. Files are sealed with SHA-256 hashes.</td></tr>
+      <tr><td><strong>Auditability</strong></td><td>Workflow state changes are explicit and auditable; freeze, unlock, mapping access and result decoding are logged.</td></tr>
+      <tr><td><strong>Deadline Awareness</strong></td><td>Schedules support open/close times, progress, and overdue visibility.</td></tr>
+      <tr><td><strong>Team Integrability</strong></td><td>First release is a modular monolith so four developers can integrate reliably without microservice overhead.</td></tr>
+      <tr><td><strong>Async Processing</strong></td><td>Long-running PDF/OCR/barcode jobs execute asynchronously and expose processing status.</td></tr>
+      <tr><td><strong>Open-Source Compliance</strong></td><td>No paid API, licensed SDK, external AI service, or subscription component may be required.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Design Principles</h2>
+  <ul>
+    <li><strong>AI recommends, humans decide.</strong> AI provides recognition, retrieval, recommendations and alerts; it never autonomously awards academic marks.</li>
+    <li><strong>Exception path for every automation.</strong> Automation handles the normal path; every automated decision has a visible human exception path.</li>
+    <li><strong>Integrate by workflow, not by developer.</strong> The finished product is judged by the end-to-end journey of a script through the system.</li>
+    <li><strong>Build deterministic first.</strong> The script → evaluation → result pipeline is built before AI layers, so AI remains replaceable and never a single point of failure.</li>
+    <li><strong>Server-side ownership checks</strong> on every script and evaluation access.</li>
+  </ul>
+
+  <div class="callout">
+    Modular monolith decision: one FastAPI backend with internal modules (auth, academics, barcodes,
+    scanning, schedules, allocation, evaluation, review, results, analytics, audit, ai). Modules expose
+    clean internal boundaries so they can be split into services later if the institution scales.
+  </div>
+</section>
+
+<!-- 4 SCOPE -->
+<section class="page" id="s4">
+  <div class="section-label">Section 04</div>
+  <h1 class="section-title">Scope, Boundary and Deliberate Exclusions</h1>
+  <div class="section-subtitle">What is built, what is out, and what is reserved for future scope</div>
+
+  <h2>4.1 System Boundary</h2>
+  <table>
+    <thead><tr><th style="width:30%;">Inside Scope</th><th>Outside Scope</th></tr></thead>
+    <tbody>
+      <tr><td>Scanned script upload, barcode splitting, secure storage</td><td>Conducting the physical examination</td></tr>
+      <tr><td>Barcode generation and encrypted anonymous mapping</td><td>Student registration system</td></tr>
+      <tr><td>Schedules, allocation, evaluation workspace</td><td>Payment, fee or SMS/WhatsApp gateways</td></tr>
+      <tr><td>Review, moderation, revaluation, freeze</td><td>Biometric attendance or proctoring</td></tr>
+      <tr><td>Result decoding, export, analytics, audit</td><td>Paid cloud OCR or external AI services</td></tr>
+    </tbody>
+  </table>
+
+  <h2>4.2 Deliberate Exclusions for v1 (Scope Control)</h2>
+  <ul>
+    <li><strong>Scanner hardware drivers</strong> — scripts arrive as PDFs/images from any existing scanner.</li>
+    <li><strong>Handwriting OCR of answer content</strong> — only barcodes/serials need recognition, never answer text grading.</li>
+    <li><strong>Plagiarism detection or handwriting re-identification.</strong></li>
+    <li><strong>Native mobile apps</strong> — responsive web covers the demo; mention React Native port as future work.</li>
+    <li><strong>Multi-tenant SaaS</strong> — built for one institution; scalability path documented.</li>
+  </ul>
+
+  <h2>4.3 Primary Actors</h2>
+  <table>
+    <thead><tr><th style="width:26%;">Actor</th><th>Interaction</th></tr></thead>
+    <tbody>
+      <tr><td>Super Admin / Exam Controller</td><td>Examination configuration, security, freeze and result control.</td></tr>
+      <tr><td>Evaluation Coordinator</td><td>Scan validation, allocation, monitoring, reallocation, review routing.</td></tr>
+      <tr><td>Scanner Operator</td><td>Scan batches, upload, exception resolution.</td></tr>
+      <tr><td>Faculty / Evaluator</td><td>Evaluates only assigned anonymous scripts.</td></tr>
+      <tr><td>Reviewer / Moderator</td><td>Checks evaluations, approves, requests correction, handles revaluation.</td></tr>
+      <tr><td>Auditor</td><td>Read-only logs, reports and analytics.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 5 HIGH LEVEL ARCH -->
+<section class="page" id="s5">
+  <div class="section-label">Section 05</div>
+  <h1 class="section-title">High-Level Architecture</h1>
+  <div class="section-subtitle">Layered modular monolith with asynchronous document worker</div>
+
+  <div class="flow-box">
+Browser / Web Client
+        |
+        v
+React Frontend (role-specific apps: Admin / Coordinator / Faculty / Reviewer)
+        |
+        v
+FastAPI Modular Monolith
+  [auth] [academics] [barcodes] [schedules] [allocation]
+  [evaluation] [review] [results] [analytics] [audit] [ai]
+        |
+        +-------------------------------+
+        |                               |
+        v                               v
+PostgreSQL Database             Secure File Storage
+(structured state, audit)       (PDFs, page derivatives, reports)
+        |                               |
+        +---------------+---------------+
+                        |
+                        v
+        Scanner / Document Worker (async jobs)
+        barcode read → split → hide identity → quality → index
+  </div>
+
+  <h2>Layer Responsibilities</h2>
+  <table>
+    <thead><tr><th style="width:24%;">Layer</th><th>Responsibility</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Presentation</strong></td><td>Role-specific dashboards, evaluation workspace, Scan Center, console tables, reports.</td></tr>
+      <tr><td><strong>Application</strong></td><td>FastAPI modules exposing auth, exam, script, allocation, evaluation, review, result, analytics and AI APIs with RBAC and server-side validation.</td></tr>
+      <tr><td><strong>Data and Document</strong></td><td>PostgreSQL for structured state and audit; local/object storage for PDFs and page derivatives, served only through authorized endpoints.</td></tr>
+      <tr><td><strong>Intelligence</strong></td><td>Barcode recognition, OCR indexing, workload recommendation, anomaly detection, local assistant — all advisory.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Communication Rules</h2>
+  <ul>
+    <li>Frontend talks only to the API; never to storage or workers directly.</li>
+    <li>Worker jobs report progress via job-status records polled by the API.</li>
+    <li>File access is always mediated by authorization logic; no public file URLs.</li>
+    <li>Analytics and AI read evaluation data; they never write marks.</li>
+  </ul>
+</section>
+
+<!-- 6 STACK -->
+<section class="page" id="s6">
+  <div class="section-label">Section 06</div>
+  <h1 class="section-title">Free / Open-Source Technology Stack (Final)</h1>
+  <div class="section-subtitle">Single resolved stack — no conflicts, no paid components</div>
+
+  <table>
+    <thead><tr><th style="width:22%;">Layer</th><th style="width:34%;">Technology</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>Frontend</td><td>React + Vite + TypeScript</td><td>SPA for all role interfaces.</td></tr>
+      <tr><td>UI Components</td><td>shadcn/ui + Tailwind CSS</td><td>Clean, professional, free components.</td></tr>
+      <tr><td>Backend API</td><td><strong>FastAPI + Pydantic</strong></td><td>Modular monolith; async I/O; auto-generated OpenAPI contract.</td></tr>
+      <tr><td>Database</td><td>PostgreSQL</td><td>Structured records, JSONB for flexible fields, audit history.</td></tr>
+      <tr><td>PDF Viewing</td><td>PDF.js</td><td>Secure browser-based script viewing.</td></tr>
+      <tr><td>Annotation Layer</td><td>fabric.js over PDF.js</td><td>Vector pen, highlighter, stamps, sticky notes (MIT).</td></tr>
+      <tr><td>PDF Processing</td><td>pypdf, pdf2image, Pillow, PyMuPDF (optional)</td><td>Splitting, page rendering, image processing.</td></tr>
+      <tr><td>Barcode</td><td>python-barcode, qrcode, OpenCV, pyzbar</td><td>Generation and detection of Code128/QR.</td></tr>
+      <tr><td>OCR (optional)</td><td>Tesseract OCR</td><td>Administrative indexing only, never marking.</td></tr>
+      <tr><td>Background Jobs</td><td>DB-backed job queue (Celery + Valkey optional)</td><td>Async scan processing; fully free options only.</td></tr>
+      <tr><td>Analytics</td><td>pandas, scikit-learn (optional), NumPy</td><td>Statistics, workload, anomaly detection.</td></tr>
+      <tr><td>Charts</td><td>Apache ECharts or Recharts</td><td>Dashboards and reports.</td></tr>
+      <tr><td>Auth</td><td>JWT + Argon2 password hashing</td><td>Session security.</td></tr>
+      <tr><td>Deployment</td><td>Docker/Podman Compose, Nginx, Uvicorn</td><td>One-command local or institutional deployment.</td></tr>
+      <tr><td>CI / VCS</td><td>GitHub + GitHub Actions (free)</td><td>Monorepo, PR flow, commit history per member.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout warning">
+    No external AI APIs, no paid tiers, no cloud-only services. The optional assistant runs locally
+    (open-source model via local inference) or is implemented as rule-based help. All AI outputs are
+    stored as recommendations/events, never authoritative marks.
+  </div>
+
+  <h2>Repository Layout</h2>
+  <div class="flow-box mono">
+digital-exam-platform/
+├── frontend/          React application
+├── backend/           FastAPI modular monolith (apps per module)
+├── worker/            Scanner / document / AI jobs
+├── database/          Migrations and seed data
+├── storage/           Local document store (git-ignored)
+├── docs/              Architecture, API, test documentation
+└── docker-compose.yml
+  </div>
+</section>
+
+<!-- 7 ROLES -->
+<section class="page" id="s7">
+  <div class="section-label">Section 07</div>
+  <h1 class="section-title">User Roles and Access Boundaries</h1>
+  <div class="section-subtitle">Role model and object-level access matrix</div>
+
+  <table>
+    <thead><tr><th style="width:22%;">Role</th><th style="width:40%;">Primary Responsibility</th><th>Key Permissions</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Super Admin / Exam Controller</strong></td><td>Owns examination configuration, data, security and final workflow control.</td><td>All master data; exam setup; results; audit; reports.</td></tr>
+      <tr><td><strong>Evaluation Coordinator</strong></td><td>Runs operational evaluation activities and exception handling.</td><td>Scan validation; allocation; monitoring; reallocation; review routing.</td></tr>
+      <tr><td><strong>Scanner Operator</strong></td><td>Digitization and exception resolution.</td><td>Scan batches; upload; processing status; exception queue.</td></tr>
+      <tr><td><strong>Faculty / Evaluator</strong></td><td>Evaluates only assigned anonymous scripts.</td><td>View allocated scripts; annotate; marks; comments; save; submit.</td></tr>
+      <tr><td><strong>Reviewer / Moderator</strong></td><td>Quality control and corrections.</td><td>Review queue; approve; reject; request correction; moderation; revaluation.</td></tr>
+      <tr><td><strong>Auditor</strong></td><td>Oversight.</td><td>Read-only logs, reports and analytics.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Object Access Matrix</h2>
+  <table>
+    <thead><tr><th style="width:32%;">Object</th><th>Faculty</th><th>Reviewer</th><th>Coordinator</th><th>Admin</th></tr></thead>
+    <tbody>
+      <tr><td>Student identity mapping</td><td>No</td><td>Conditional</td><td>Conditional</td><td>Yes (audited)</td></tr>
+      <tr><td>Unallocated scripts</td><td>No</td><td>Conditional</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>Assigned script PDF</td><td>Yes</td><td>Conditional</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>Submitted evaluation</td><td>Read-only after submit</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>Audit history</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>Finalized result</td><td>No direct edit</td><td>Review</td><td>Operational</td><td>Full control</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Access Control Rules</h2>
+  <ul>
+    <li>Role-based authorization on every protected API; server-side ownership checks on every script access.</li>
+    <li>Faculty APIs return barcode Script IDs only; mapping tables are never joined into evaluator responses.</li>
+    <li>Scanner operators cannot access marks, schedules, mapping or results.</li>
+    <li>Freeze and result decoding require authorized admin action and are audited.</li>
+  </ul>
+</section>
+
+<!-- 8 MODULES -->
+<section class="page" id="s8">
+  <div class="section-label">Section 08</div>
+  <h1 class="section-title">Core Functional Modules</h1>
+  <div class="section-subtitle">Fifteen modules composing the modular monolith</div>
+
+  <table>
+    <thead><tr><th style="width:26%;">Module</th><th>Responsibility</th><th style="width:22%;">Main Outputs</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Auth and RBAC</strong></td><td>Login, JWT sessions, password hashing, role guards.</td><td>Authenticated sessions</td></tr>
+      <tr><td><strong>Academic Setup</strong></td><td>Departments, subjects, exams, question papers, sections, questions, marking schemes.</td><td>Exam configuration</td></tr>
+      <tr><td><strong>Barcode Module</strong></td><td>Anonymous Script ID generation and printable label sheets.</td><td>Barcode tokens, labels</td></tr>
+      <tr><td><strong>Mapping Vault</strong></td><td>Encrypted barcode ↔ roll-number mapping, isolated access.</td><td>Protected mapping</td></tr>
+      <tr><td><strong>Scan Center</strong></td><td>Batch upload, barcode detection, splitting, identity-page hiding, quality, exceptions.</td><td>Validated scripts</td></tr>
+      <tr><td><strong>Schedule Module</strong></td><td>Deadline-driven evaluation schedules with cycles and Start/Continue.</td><td>Faculty schedules</td></tr>
+      <tr><td><strong>Allocation Engine</strong></td><td>Eligibility, capacity, workload balancing, conflict rules, AI recommendation.</td><td>Allocations</td></tr>
+      <tr><td><strong>Evaluation Module</strong></td><td>Workspace data: marks, flags, comments, annotations, page events, autosave, submit.</td><td>Submitted evaluations</td></tr>
+      <tr><td><strong>Review Module</strong></td><td>Sampling, reviewer workspace, moderation, revaluation cycles.</td><td>Approved evaluations</td></tr>
+      <tr><td><strong>Freeze Module</strong></td><td>Bulk freeze completed evaluations; controlled unlock approval.</td><td>Frozen evaluations</td></tr>
+      <tr><td><strong>Result Module</strong></td><td>Decode mapping after freeze; generate and export result ledgers.</td><td>Result CSV/PDF</td></tr>
+      <tr><td><strong>Monitoring Console</strong></td><td>All-Evaluations console, progress, deadlines, exceptions.</td><td>Operational dashboards</td></tr>
+      <tr><td><strong>Analytics Module</strong></td><td>Operational and academic analytics, reports and exports.</td><td>Reports and charts</td></tr>
+      <tr><td><strong>AI Module</strong></td><td>Vision/barcode services, indexing, recommendations, anomaly flags, assistant.</td><td>Advisory events</td></tr>
+      <tr><td><strong>Audit Module</strong></td><td>Append-only event trail for all critical actions.</td><td>Audit logs</td></tr>
+    </tbody>
+  </table>
+
+  <div class="flow-box">
+Academic Setup → Barcode Generation → Scan Center
+→ Schedules and Allocation → Faculty Evaluation
+→ Review / Moderation → Freeze → Result Publication
+→ Monitoring and Analytics (continuous)
+  </div>
+</section>
+
+<!-- 9 E2E FLOW -->
+<section class="page" id="s9">
+  <div class="section-label">Section 09</div>
+  <h1 class="section-title">End-to-End Working Flow</h1>
+  <div class="section-subtitle">The complete journey of one answer script</div>
+
+  <div class="flow-box">
+1.  Admin creates academic session, subject, exam (category, session FN/AN, program).
+2.  Students and eligible faculty are imported/configured.
+3.  Question paper uploaded; marking scheme defined question-by-question with sections.
+4.  Secure opaque Script IDs generated for expected booklets; barcode/QR labels printed.
+5.  Barcode ↔ roll-number mapping uploaded encrypted into the protected vault.
+6.  Labels attached to physical scripts; scripts scanned into PDF batches.
+7.  Scan Center ingests batch: barcode read → page grouping → split → hide identity pages.
+8.  Exceptions (missing barcode, duplicates, unreadable) routed to exception queue.
+9.  Validated scripts released for allocation.
+10. Allocation engine assigns scripts to schedules by eligibility, capacity, deadline.
+11. Faculty opens schedule (Start/Continue), sees anonymous scripts only.
+12. Faculty evaluates: annotate, flags, marks stepper, templates; autosave throughout.
+13. Submission locks the evaluation; state becomes SUBMITTED.
+14. Reviewer samples or receives flagged evaluations; approves or requests correction.
+15. Coordinator freezes completed evaluations (Freeze All Completed).
+16. Authorized admin approves result decoding; mapping resolves Script ID → roll number.
+17. Results exported as CSV/PDF; publication event audited.
+18. Analytics expose operational and academic insights; revaluation can open a new cycle.
+  </div>
+
+  <h2>Workflow Phases</h2>
+  <div class="card-grid">
+    <div class="card"><h3>Phase 1 — Configuration</h3><p>Academic structure, sections, marking scheme, faculty eligibility.</p></div>
+    <div class="card"><h3>Phase 2 — Anonymization</h3><p>Script IDs, labels, encrypted mapping vault.</p></div>
+    <div class="card"><h3>Phase 3 — Digitization</h3><p>Scanning, splitting, identity hiding, exception handling.</p></div>
+    <div class="card"><h3>Phase 4 — Scheduling</h3><p>Deadline-driven schedules and balanced allocation.</p></div>
+    <div class="card"><h3>Phase 5 — Evaluation</h3><p>Anonymous marking with validation and autosave.</p></div>
+    <div class="card"><h3>Phase 6 — Review and Freeze</h3><p>Quality gates before any result exists.</p></div>
+    <div class="card"><h3>Phase 7 — Publication</h3><p>Controlled decoding and export after freeze.</p></div>
+    <div class="card"><h3>Phase 8 — Analytics</h3><p>Continuous operational and academic insight.</p></div>
+  </div>
+</section>
+
+<!-- 10 BARCODE -->
+<section class="page" id="s10">
+  <div class="section-label">Section 10</div>
+  <h1 class="section-title">Barcode, Anonymous Mapping and Integrity Sealing</h1>
+  <div class="section-subtitle">Identity separation and document integrity</div>
+
+  <h2>10.1 Script ID / Barcode Token Design</h2>
+  <table>
+    <thead><tr><th style="width:26%;">Property</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td>Opaque identifier</td><td>Example: <span class="mono">ANON-24OPTH-8492</span> or DBMS-ES-2025-000123. Contains no identity.</td></tr>
+      <tr><td>Printable format</td><td>Code 128 barcode or QR code label.</td></tr>
+      <tr><td>Unique per booklet</td><td>One token per answer script per exam-subject batch.</td></tr>
+      <tr><td>Status tracking</td><td>generated → printed → attached → scanned → allocated → evaluated → frozen.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>10.2 Protected Mapping Vault</h2>
+  <div class="flow-box">
+Evaluation domain                     Secure mapping vault
+  Script ID                             Script ID reference
+  allocation, evaluation                encrypted roll number
+  marks, flags, status                  encrypted name (optional)
+  freeze and review state               upload/approval metadata
+
+Connection exists only in the vault. Result publication is the single
+authorized moment of resolution, and it is fully audited.
+  </div>
+
+  <ul>
+    <li>Roll numbers encrypted at rest; key stored in environment configuration, not code.</li>
+    <li>Mapping upload restricted to exam admin; decoding restricted to approved result publication.</li>
+    <li>Every mapping access creates an audit event.</li>
+  </ul>
+
+  <h2>10.3 SHA-256 Integrity Sealing</h2>
+  <ul>
+    <li>Every stored script PDF is hashed with SHA-256 at ingestion; hash stored in PostgreSQL.</li>
+    <li>Integrity checks detect any external tampering with stored files.</li>
+    <li>Hashes included in audit trail and can be shown during viva as a security demonstration.</li>
+  </ul>
+
+  <div class="callout">
+    Architectural rule: evaluation tables reference <strong>script_id</strong>, never roll number.
+    De-anonymization happens only twice — encrypted ingestion mapping and authorized publication.
+  </div>
+</section>
+
+<!-- 11 SCAN -->
+<section class="page" id="s11">
+  <div class="section-label">Section 11</div>
+  <h1 class="section-title">Scan Center and Script Processing Pipeline</h1>
+  <div class="section-subtitle">Asynchronous document pipeline with exception queue</div>
+
+  <div class="flow-box">
+PDF BATCH → PAGE RENDER → BARCODE READ → PAGE GROUPING → VALIDATE
+→ HIDE IDENTITY PAGES → QUALITY METRICS → STORE + SHA-256 → INDEX
+  </div>
+
+  <h2>11.1 Batch Processing States</h2>
+  <table>
+    <thead><tr><th style="width:22%;">State</th><th>Meaning</th><th style="width:30%;">Admin Action</th></tr></thead>
+    <tbody>
+      <tr><td>Uploaded</td><td>Raw batch received.</td><td>Start processing / cancel.</td></tr>
+      <tr><td>Processing</td><td>Barcode/PDF pipeline running with progress.</td><td>Monitor progress.</td></tr>
+      <tr><td>Validated</td><td>Scripts and pages passed validation.</td><td>Release for allocation.</td></tr>
+      <tr><td>Partial</td><td>Some scripts/pages need attention.</td><td>Open exception queue.</td></tr>
+      <tr><td>Failed</td><td>Processing could not complete.</td><td>Retry or inspect failure.</td></tr>
+      <tr><td>Released</td><td>Available for downstream workflow.</td><td>Allocate / reprocess.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>11.2 Automatic Hidden Identity Pages</h2>
+  <ul>
+    <li>Cover pages with roll-number fields detected by barcode position, layout rules, or optional OCR.</li>
+    <li>Detected pages marked HIDDEN in the page registry and excluded from the evaluator viewer.</li>
+    <li>Admin may unhide only with an audited reason; hidden count visible in Page Summary.</li>
+  </ul>
+
+  <h2>11.3 Exception Queue</h2>
+  <ul>
+    <li>Barcode not detected • Duplicate Script ID • Unknown Script ID • Missing page</li>
+    <li>Unexpected page sequence • Corrupt PDF/page • Unreadable scan • Manual mapping required</li>
+  </ul>
+
+  <h2>11.4 Quality Metrics</h2>
+  <ul>
+    <li>Page count, file size, barcode confidence, blur score, blank-page detection, duplicate detection.</li>
+    <li>Low-quality scripts flagged for re-scan before allocation.</li>
+  </ul>
+
+  <div class="callout">
+    Storage pattern: <span class="mono">/storage/scripts/{exam}/{subject}/{batch}/{script_id}.pdf</span> —
+    no identity in filenames, no public URLs, served through authorized API endpoints.
+  </div>
+</section>
+
+<!-- 12 ALLOCATION -->
+<section class="page" id="s12">
+  <div class="section-label">Section 12</div>
+  <h1 class="section-title">Allocation, Schedules and Cycles</h1>
+  <div class="section-subtitle">Deadline-driven anonymous work distribution</div>
+
+  <h2>12.1 Evaluation Schedule Entity</h2>
+  <table>
+    <thead><tr><th style="width:26%;">Field</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>schedule_code</td><td>Human-readable identifier, example: #13979.</td></tr>
+      <tr><td>exam_subject / cycle</td><td>Subject-exam link; PRIMARY, MODERATION or REVALUATION.</td></tr>
+      <tr><td>faculty / script_count</td><td>Assigned evaluator and anonymous script count.</td></tr>
+      <tr><td>opens_at / closes_at</td><td>Start window and deadline, example: Closes 20 Aug, 17:00.</td></tr>
+      <tr><td>progress</td><td>Completed count and percentage, example: 2 of 15, 13%.</td></tr>
+      <tr><td>status</td><td>NOT_STARTED, IN_PROGRESS, COMPLETED, OVERDUE, CLOSED.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>12.2 Allocation Strategies</h2>
+  <table>
+    <thead><tr><th style="width:24%;">Strategy</th><th>Use Case</th><th>Behavior</th></tr></thead>
+    <tbody>
+      <tr><td>Equal split</td><td>Simple drives.</td><td>Distribute evenly among eligible faculty.</td></tr>
+      <tr><td>Capacity based</td><td>Different availability.</td><td>Respect max load and remaining capacity.</td></tr>
+      <tr><td>Weighted</td><td>Institutional rules.</td><td>Allocate by configurable percentage/weight.</td></tr>
+      <tr><td>Deadline aware</td><td>Tight windows.</td><td>Prioritize evaluators likely to finish before deadline.</td></tr>
+      <tr><td>AI recommended</td><td>Optimization.</td><td>Recommend balanced distribution; coordinator confirms.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>12.3 Allocation Inputs and Rules</h2>
+  <ul>
+    <li>Inputs: subject eligibility, faculty capacity, pending workload, availability, deadline, historical completion rate, conflict rules, max scripts per evaluator.</li>
+    <li>Only RELEASED scripts can be allocated; one active schedule per script per cycle.</li>
+    <li>Overdue schedules highlighted in monitoring; reallocation is audited.</li>
+    <li>Completed evaluations can be frozen; reopening frozen work requires explicit authorized action and creates an audit event.</li>
+  </ul>
+</section>
+
+<!-- 13 QUESTION MODEL -->
+<section class="page" id="s13">
+  <div class="section-label">Section 13</div>
+  <h1 class="section-title">Question Paper Structure, Sections and MCQ Model</h1>
+  <div class="section-subtitle">Formal question model aligned with reference sections</div>
+
+  <h2>13.1 Question Fields</h2>
+  <table>
+    <thead><tr><th style="width:26%;">Field</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td>question_number</td><td>Display number inside the paper.</td></tr>
+      <tr><td>section_name</td><td>Long Answer, Short Answer, Very Short Answer, MCQ — configurable.</td></tr>
+      <tr><td>question_type</td><td>LONG, SHORT, VERY_SHORT, MCQ.</td></tr>
+      <tr><td>max_marks / mark_step</td><td>Maximum marks and allowed increment (default 0.5).</td></tr>
+      <tr><td>options / answer_key</td><td>MCQ options and optional correct option for suggestion.</td></tr>
+      <tr><td>page_link</td><td>Optional script page reference used by Scoring Overlay.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>13.2 Section Palette Behavior</h2>
+  <ul>
+    <li>Tabs per section; each header shows earned/maximum, example: 2/5 or 0/10.</li>
+    <li>Each row shows status flag, awarded marks and max marks, example: 4.5 of 6 m.</li>
+    <li>Jump-to-question focuses the linked script page.</li>
+  </ul>
+
+  <h2>13.3 MCQ Handling</h2>
+  <div class="flow-box">
+If answer_key exists:
+    System pre-suggests marks from the selected option.
+    Faculty confirms, changes, or overrides.
+    Final marks always require faculty action.
+
+If answer_key does not exist:
+    Faculty enters marks manually using the stepper.
+  </div>
+
+  <div class="callout">
+    MCQ suggestion is assistance only. It never auto-submits marks and never overrides faculty decisions.
+  </div>
+
+  <h2>13.4 Question Paper Toggle</h2>
+  <ul>
+    <li>Question paper PDF and marking-scheme notes available in the workspace document pane.</li>
+    <li>Evaluator switches between question paper and answer script without leaving the workspace.</li>
+  </ul>
+</section>
+
+<!-- 14 WORKSPACE -->
+<section class="page" id="s14">
+  <div class="section-label">Section 14</div>
+  <h1 class="section-title">Faculty Evaluation Workspace</h1>
+  <div class="section-subtitle">Three synchronized zones, reference-aligned and extended</div>
+
+  <div class="flow-box">
+--------------------------------------------------------------------
+Header: Subject • Exam • Schedule # • Barcode Script ID
+[Active Time 00:12:40] [Saved] [Score: 37.5] [18/25 corrected]
+--------------------------------------------------------------------
+Toolbar: [Question Paper] [Hidden Pages] [Scoring Overlay] [Page Summary]
+--------------------------------------------------------------------
+Document Navigator | Answer-Script Viewer      | Scoring Panel
+- Question paper   | PDF.js + fabric.js canvas | Section tabs
+- Page thumbnails  | Zoom, pan, rotate         | Q rows with flags
+- State colors     | Annotation toolbar:       | Marks stepper 0.5
+- Switch document  | pen, highlighter, stamps  | Comment + templates
+                   | (tick, cross, ?), sticky  | Total + progress
+                   | Visited/unvisited colors  | [Save] [Submit] [Report]
+--------------------------------------------------------------------
+  </div>
+
+  <h2>14.1 Zone Behavior</h2>
+  <table>
+    <thead><tr><th style="width:24%;">Zone</th><th>Contents</th><th>Key Behavior</th></tr></thead>
+    <tbody>
+      <tr><td>Document navigator</td><td>Question paper; script pages; reference documents.</td><td>Switch documents; retain question/page context.</td></tr>
+      <tr><td>Answer-script viewer</td><td>Scanned page, zoom, thumbnails, annotation toolbar.</td><td>Clicking a question focuses its page; state persists.</td></tr>
+      <tr><td>Scoring panel</td><td>Section totals, question rows, flags, marks, comments.</td><td>Validation, quick navigation, autosave, completion tracking.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>14.2 Question Row Model</h2>
+  <ul>
+    <li>Number and section label; status chips: For Review, Answered, Not Answered.</li>
+    <li>Marks awarded / maximum; comment and pin actions; expandable detail with rubric and comment history.</li>
+    <li>"Mark as not answered" is an explicit action setting zero with NOT_ANSWERED status — never a silent zero.</li>
+  </ul>
+
+  <h2>14.3 Marking and Annotation</h2>
+  <ul>
+    <li>Marks stepper with configurable 0.5 increments; backend rejects values above max or off-step.</li>
+    <li>Annotations: tick, cross, highlight, underline, strike, freehand, anchored sticky comments (fabric.js).</li>
+    <li>Quick comment templates: Excellent work, Good attempt, Needs improvement, Incomplete answer, Wrong approach, Correct method / calculation error, Well explained, Missing key points, Partially correct, No attempt made — admin-configurable.</li>
+  </ul>
+
+  <h2>14.4 Page State and Telemetry</h2>
+  <ul>
+    <li>Page Summary: Annotated, Visited, Unvisited, Current, Hidden.</li>
+    <li>Optional rule: all non-hidden pages must be visited before submission.</li>
+    <li>Active-time heartbeat, idle-aware; used for workload analytics only, never punitive surveillance.</li>
+    <li>Scoring Overlay shows awarded marks on the linked script page.</li>
+  </ul>
+
+  <h2>14.5 Submission Rules</h2>
+  <ul>
+    <li>Total equals sum of question marks; server re-validates everything.</li>
+    <li>Submission locks the evaluation (SUBMITTED); later changes require approved unlock.</li>
+    <li>Frozen evaluations unlock only through the authorized correction workflow.</li>
+  </ul>
+</section>
+
+<!-- 15 REVIEW -->
+<section class="page" id="s15">
+  <div class="section-label">Section 15</div>
+  <h1 class="section-title">Review, Moderation and Revaluation</h1>
+  <div class="section-subtitle">Post-evaluation quality gates missing from most reference systems</div>
+
+  <h2>15.1 Review Queue Sources</h2>
+  <ul>
+    <li>Random sampling at a configurable percentage.</li>
+    <li>Rule-based sampling for extreme scores or flagged evaluations.</li>
+    <li>AI anomaly recommendations for unusual score patterns (advisory).</li>
+    <li>Explicit cases raised by coordinator or faculty.</li>
+  </ul>
+
+  <h2>15.2 Reviewer Workspace</h2>
+  <table>
+    <thead><tr><th style="width:24%;">Panel</th><th>Contents</th></tr></thead>
+    <tbody>
+      <tr><td>Script panel</td><td>Answer script, page thumbnails, original annotations.</td></tr>
+      <tr><td>Evaluation panel</td><td>All question scores, comments, flags and total.</td></tr>
+      <tr><td>Comparison panel</td><td>Original vs moderated values and change reasons.</td></tr>
+      <tr><td>Decision panel</td><td>Approve; Request Correction; Reject; reviewer comments.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>15.3 Revaluation Flow</h2>
+  <div class="flow-box">
+REQUEST → ASSIGN NEW EVALUATOR → REEVALUATE → COMPARE → APPROVE → UPDATE RESULT
+Complete linkage to the original evaluation and full audit history.
+  </div>
+
+  <h2>15.4 Optional Dual-Evaluation Escalation (Advanced)</h2>
+  <ul>
+    <li>For high-stakes exams, a script can be routed to two evaluators independently (MODERATION cycle).</li>
+    <li>If |Score E1 − Score E2| exceeds a configured threshold (default 15%), the script auto-escalates to the Reviewer with side-by-side breakdown for arbitration.</li>
+  </ul>
+
+  <div class="callout success">
+    This module converts "evaluation" into a governed academic process: submitted work is reviewed,
+    approved, then frozen — nothing reaches results silently.
+  </div>
+</section>
+
+<!-- 16 ADMIN CONSOLE -->
+<section class="page" id="s16">
+  <div class="section-label">Section 16</div>
+  <h1 class="section-title">Admin Console, Freeze Workflow and Analytics</h1>
+  <div class="section-subtitle">Operational control center</div>
+
+  <div class="flow-box">
+--------------------------------------------------------------------
+[Search all fields] [Grid | Table] [Filters and Grouping]
+[Show/Hide Columns] [Group By] [Select status] [Select users]
+--------------------------------------------------------------------
+Banner: 2 completed scripts ready to freeze
+[Freeze All Completed] — lock results to prevent further edits
+--------------------------------------------------------------------
+Schedule | Anonymous Token | Cycle | Status | Score | Active Time |
+Pending % | Close Time | Actions
+--------------------------------------------------------------------
+  </div>
+
+  <h2>16.1 Console Capabilities</h2>
+  <ul>
+    <li>Global search; grid/table toggle; filters and grouping; show/hide columns; saved filters.</li>
+    <li>Status tabs: Assigned, Partial, Completed, Frozen; ready-to-freeze banner with count.</li>
+    <li>Row actions: open, view details, freeze, reassign, audit history.</li>
+  </ul>
+
+  <h2>16.2 Freeze Workflow</h2>
+  <div class="flow-box">
+1. Evaluations reach COMPLETED/APPROVED.
+2. Banner shows count ready to freeze.
+3. Coordinator/Admin clicks Freeze All Completed (or per-row freeze).
+4. Evaluations become FROZEN and locked; freeze event audited.
+5. Frozen evaluations become eligible for result publication.
+6. Post-freeze edits require approved unlock workflow.
+  </div>
+
+  <h2>16.3 Monitoring Dashboard</h2>
+  <ul>
+    <li>Scan progress, schedule status (open/overdue/closed), evaluation progress by state, faculty workload, issue queue, result readiness.</li>
+  </ul>
+
+  <h2>16.4 Academic Analytics</h2>
+  <ul>
+    <li>Mean/median/std, pass-fail percentage, grade distribution, marks histogram.</li>
+    <li>Question-wise average score and difficulty indication; section-wise performance.</li>
+    <li>Evaluator score distribution and active-time trends; revaluation impact.</li>
+    <li>Advisory anomaly flags for unusual marking patterns.</li>
+  </ul>
+</section>
+
+<!-- 17 RESULTS -->
+<section class="page" id="s17">
+  <div class="section-label">Section 17</div>
+  <h1 class="section-title">Result Publication and Secure Decoding</h1>
+  <div class="section-subtitle">Freeze-gated conversion of anonymous evaluations into results</div>
+
+  <div class="flow-box">
+1. Admin verifies all schedules completed and reviewed.
+2. All completed evaluations are frozen.
+3. System checks pending drafts, unlock requests, open issues.
+4. Authorized admin approves result decoding.
+5. System accesses encrypted vault; Script IDs resolve to roll numbers.
+6. Result ledger generated (per exam-subject, per cycle).
+7. Export as CSV / PDF; publication event audited; results locked.
+  </div>
+
+  <h2>Result Ledger Fields</h2>
+  <table>
+    <thead><tr><th style="width:28%;">Field</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td>Exam / Subject / Cycle</td><td>Context including category, session and cycle type.</td></tr>
+      <tr><td>Script ID → Roll Number</td><td>Decoded only at this authorized stage.</td></tr>
+      <tr><td>Question marks + flags</td><td>Full question-wise detail with statuses.</td></tr>
+      <tr><td>Total marks</td><td>Server-calculated final total.</td></tr>
+      <tr><td>Freeze status / Evaluated by</td><td>Lock state and evaluator reference (authorized roles only).</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Result Security Controls</h2>
+  <ul>
+    <li>No decoding before freeze; mapping access logged; exports generated in controlled sessions.</li>
+    <li>Published results locked against modification; corrections require a revaluation cycle.</li>
+  </ul>
+</section>
+
+<!-- 18 AI -->
+<section class="page" id="s18">
+  <div class="section-label">Section 18</div>
+  <h1 class="section-title">AI and Document Intelligence Architecture</h1>
+  <div class="section-subtitle">Advisory intelligence with a hard boundary</div>
+
+  <div class="callout warning">
+    AI boundary: AI is used for document processing, retrieval, recommendations, anomaly detection and
+    administrative insight. The platform does not autonomously determine final academic marks.
+  </div>
+
+  <h2>18.1 AI Components</h2>
+  <table>
+    <thead><tr><th style="width:22%;">Component</th><th style="width:26%;">Input</th><th style="width:26%;">Output</th><th>Human Decision</th></tr></thead>
+    <tbody>
+      <tr><td>Barcode / vision service</td><td>Scanned page image</td><td>Script ID + confidence + page metadata</td><td>Resolve low-confidence cases.</td></tr>
+      <tr><td>OCR / document service</td><td>Scanned document</td><td>Extracted text + searchable index</td><td>Accept/correct extraction.</td></tr>
+      <tr><td>Workload recommender</td><td>Capacity + backlog + deadline</td><td>Recommended allocation</td><td>Coordinator confirms.</td></tr>
+      <tr><td>Anomaly detector</td><td>Evaluation distributions</td><td>Outlier / consistency flags</td><td>Reviewer investigates.</td></tr>
+      <tr><td>RAG assistant (optional)</td><td>Policies, question papers, index</td><td>Cited answers / retrieved evidence</td><td>Admin verifies decisions.</td></tr>
+      <tr><td>Operations assistant (optional)</td><td>Authorized system tools</td><td>Summaries / recommended actions</td><td>Admin remains in control.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>18.2 Local, No-Paywall AI Path</h2>
+  <ul>
+    <li>Models run locally through an open-source inference layer (e.g., local open-weight models) or are replaced by rule-based logic.</li>
+    <li>Local embeddings for semantic search; AI services sit behind the backend API, never exposed to browsers.</li>
+    <li>AI outputs stored as recommendations/events, never authoritative marks.</li>
+    <li>No external AI APIs (Gemini, paid LLMs, cloud vision) at any point.</li>
+  </ul>
+</section>
+
+<!-- 19 DATA -->
+<section class="page" id="s19">
+  <div class="section-label">Section 19</div>
+  <h1 class="section-title">Data Architecture</h1>
+  <div class="section-subtitle">Entity domains and the critical identity separation</div>
+
+  <table>
+    <thead><tr><th style="width:20%;">Domain</th><th>Entities</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Identity</strong></td><td>users, roles, permissions, faculty, students, protected_script_mapping</td></tr>
+      <tr><td><strong>Academic</strong></td><td>departments, programmes, semesters, subjects, academic_years</td></tr>
+      <tr><td><strong>Examination</strong></td><td>exams (category, session, program), schedules, question_papers, questions (section, type, step, options, answer_key), marking_schemes</td></tr>
+      <tr><td><strong>Documents</strong></td><td>scan_batches, scripts (sha256_hash), script_pages (hidden, visited, annotated), document_files, barcode_events</td></tr>
+      <tr><td><strong>Allocation</strong></td><td>allocation_rules, allocations, faculty_capacity, availability_windows</td></tr>
+      <tr><td><strong>Evaluation</strong></td><td>evaluation_schedules, evaluations (active_time, corrected_count, frozen_at, cycle), evaluation_marks (q_status, feedback, page_link), question_states, comments, annotations, autosaves, page_events, feedback_templates</td></tr>
+      <tr><td><strong>Workflow</strong></td><td>reviews, review_actions, revaluations, notifications</td></tr>
+      <tr><td><strong>Analytics / AI</strong></td><td>metrics, anomaly_flags, ai_jobs, embeddings/indexes, assistant_sessions, analytics_reports</td></tr>
+      <tr><td><strong>Security</strong></td><td>audit_logs, access_events, system_settings</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Central Relationship Chain</h2>
+  <div class="flow-box">
+STUDENT → PROTECTED MAPPING → SCRIPT → ALLOCATION → EVALUATION
+→ REVIEW → FROZEN → FINAL RESULT
+  </div>
+
+  <div class="callout">
+    Critical separation: the protected mapping is the only bridge between student identity and the
+    anonymous script. Evaluation modules operate on Script ID and must never require student identity.
+  </div>
+</section>
+
+<!-- 20 API -->
+<section class="page" id="s20">
+  <div class="section-label">Section 20</div>
+  <h1 class="section-title">API Architecture and Integration Contract</h1>
+  <div class="section-subtitle">Module endpoints and owner matrix</div>
+
+  <table>
+    <thead><tr><th style="width:18%;">Module</th><th style="width:52%;">Representative Endpoints</th><th>Owner</th></tr></thead>
+    <tbody>
+      <tr><td>Auth</td><td class="mono">/auth/login, /auth/refresh, /auth/me</td><td>M1</td></tr>
+      <tr><td>Academic</td><td class="mono">/departments, /subjects, /students, /faculty</td><td>M1</td></tr>
+      <tr><td>Exam</td><td class="mono">/exams, /question-papers, /questions, /marking-schemes</td><td>M1</td></tr>
+      <tr><td>Barcode / Vault</td><td class="mono">/barcodes/generate, /barcodes/import-mapping</td><td>M1</td></tr>
+      <tr><td>Scan</td><td class="mono">/scan-batches, /scan-batches/{id}/upload, /exceptions</td><td>M3 + M1</td></tr>
+      <tr><td>Scripts</td><td class="mono">/scripts, /scripts/{id}/pdf (authorized stream), /pages</td><td>M3 + M1</td></tr>
+      <tr><td>Schedules</td><td class="mono">/faculty/schedules, /schedules/{id}/start, /schedules/{id}/continue</td><td>M4</td></tr>
+      <tr><td>Allocation</td><td class="mono">/allocation/recommend, /allocation/confirm, /allocation/reassign</td><td>M4</td></tr>
+      <tr><td>Evaluation</td><td class="mono">/evaluations, /marks, /comments, /annotations, /page-events, /submit</td><td>M2 + M1</td></tr>
+      <tr><td>Review</td><td class="mono">/reviews, /moderation, /revaluation</td><td>M4</td></tr>
+      <tr><td>Freeze / Results</td><td class="mono">/admin/freeze-ready, /admin/freeze, /results/generate, /results/export</td><td>M1 + M4</td></tr>
+      <tr><td>Analytics</td><td class="mono">/metrics, /reports, /dashboard</td><td>M4</td></tr>
+      <tr><td>AI</td><td class="mono">/ai/search, /ai/assistant, /ai/recommendations</td><td>M3</td></tr>
+      <tr><td>Audit</td><td class="mono">/audit/logs</td><td>M1</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Integration Contract Rules</h2>
+  <ul>
+    <li>OpenAPI schema frozen in Week 1 before parallel branches begin; FastAPI auto-generates it.</li>
+    <li>Every module has request/response examples and error codes.</li>
+    <li>Database migrations are versioned; no manual schema edits.</li>
+    <li>Feature branches integrate into <span class="mono">develop</span> continuously; end-to-end tests run before merging workflow-critical changes.</li>
+  </ul>
+</section>
+
+<!-- 21 STATE MACHINE -->
+<section class="page" id="s21">
+  <div class="section-label">Section 21</div>
+  <h1 class="section-title">Evaluation State Machine</h1>
+  <div class="section-subtitle">Explicit, auditable workflow states</div>
+
+  <div class="flow-box">
+ASSIGNED → IN_PROGRESS → PARTIALLY_COMPLETED → SUBMITTED
+→ UNDER_REVIEW → APPROVED → FROZEN → RESULT_PUBLISHED
+
+Correction path:
+UNDER_REVIEW / FROZEN → UNLOCK_REQUESTED → UNLOCK_APPROVED (audited)
+→ IN_PROGRESS
+  </div>
+
+  <h2>21.1 Transitions and Audit Requirements</h2>
+  <table>
+    <thead><tr><th style="width:34%;">Transition</th><th>Allowed Action</th><th style="width:30%;">Audit Requirement</th></tr></thead>
+    <tbody>
+      <tr><td>Assigned → In Progress</td><td>Evaluator opens the script.</td><td>Record first access and timestamp.</td></tr>
+      <tr><td>In Progress → Partially Completed</td><td>Some questions scored; script remains open.</td><td>Autosave state; active time updated.</td></tr>
+      <tr><td>In Progress → Submitted</td><td>Required scoring complete; evaluator submits.</td><td>Record submit event; lock editing.</td></tr>
+      <tr><td>Submitted → Under Review</td><td>Reviewer queue selects evaluation.</td><td>Record reviewer assignment.</td></tr>
+      <tr><td>Under Review → Approved</td><td>Reviewer accepts evaluation.</td><td>Record approval.</td></tr>
+      <tr><td>Under Review → In Progress</td><td>Reviewer requests correction.</td><td>Reason required; controlled unlock.</td></tr>
+      <tr><td>Approved → Frozen</td><td>Coordinator freezes completed work.</td><td>Freeze event recorded.</td></tr>
+      <tr><td>Frozen → Reopened</td><td>Privileged correction only.</td><td>Reason + actor + timestamp mandatory.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>21.2 Script Status Chain</h2>
+  <div class="flow-box">
+UPLOADED → PROCESSING → BARCODE_DETECTED or EXCEPTION
+→ SPLIT_COMPLETED → IDENTITY_PAGES_HIDDEN → VALIDATED
+→ RELEASED → SCHEDULED → IN_EVALUATION → EVALUATION_SUBMITTED
+→ FROZEN → RESULT_PUBLISHED
+  </div>
+
+  <h2>21.3 Schedule Status</h2>
+  <ul>
+    <li>NOT_STARTED → IN_PROGRESS → COMPLETED; OVERDUE when close time passes; CLOSED after freeze/admin action.</li>
+  </ul>
+</section>
+
+<!-- 22 SECURITY -->
+<section class="page" id="s22">
+  <div class="section-label">Section 22</div>
+  <h1 class="section-title">Security Architecture</h1>
+  <div class="section-subtitle">Protection of scripts, marks, identity and operations</div>
+
+  <table>
+    <thead><tr><th style="width:26%;">Security Layer</th><th>Implementation</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Authentication</strong></td><td>JWT sessions, Argon2 password hashing, session expiration.</td></tr>
+      <tr><td><strong>Authorization</strong></td><td>Role-based checks on every API; server-side ownership checks per script/evaluation.</td></tr>
+      <tr><td><strong>Anonymization</strong></td><td>Opaque Script IDs; automatic identity-page hiding; isolated mapping vault.</td></tr>
+      <tr><td><strong>Integrity Sealing</strong></td><td>SHA-256 hash per stored PDF; tampering detection; hashes in audit trail.</td></tr>
+      <tr><td><strong>File Protection</strong></td><td>Storage outside public web root; authorized endpoint streaming only.</td></tr>
+      <tr><td><strong>Audit Trail</strong></td><td>Append-only events for marks, states, freeze, unlock, mapping access.</td></tr>
+      <tr><td><strong>Workflow Locking</strong></td><td>Submitted locked; frozen requires approved unlock.</td></tr>
+      <tr><td><strong>Input Validation</strong></td><td>Server-side validation of marks, flags, uploads, increments.</td></tr>
+      <tr><td><strong>Active-Time Privacy</strong></td><td>Telemetry used for workload analytics only.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>File Access Flow</h2>
+  <div class="flow-box">
+Faculty requests script PDF
+→ API checks authentication
+→ API checks schedule and allocation ownership
+→ API checks evaluation and freeze status
+→ PDF securely streamed with hidden pages excluded
+→ Access event logged
+  </div>
+
+  <h2>Critical Security Rules</h2>
+  <ul>
+    <li>No roll number in filenames, logs, or faculty API responses.</li>
+    <li>No public storage URLs; no client-side totals as final authority.</li>
+    <li>No deletion of audit logs; no result decoding before freeze approval.</li>
+  </ul>
+</section>
+
+<!-- 23 DEPLOYMENT -->
+<section class="page" id="s23">
+  <div class="section-label">Section 23</div>
+  <h1 class="section-title">Deployment Architecture</h1>
+  <div class="section-subtitle">One-command local deployment, institution-ready</div>
+
+  <div class="flow-box">
+Web Browser
+   |
+   v
+Nginx Reverse Proxy
+   |
+   +--------------------------+
+   |                          |
+   v                          v
+React Frontend          FastAPI Backend (Uvicorn)
+                              |
+                              v
+                        PostgreSQL
+                              |
+                              v
+                        Secure Storage Volume
+                              |
+                              v
+                        Worker Service (scan/AI jobs)
+  </div>
+
+  <table>
+    <thead><tr><th style="width:26%;">Service</th><th>Responsibility</th></tr></thead>
+    <tbody>
+      <tr><td><strong>frontend</strong></td><td>Serves built React application.</td></tr>
+      <tr><td><strong>backend</strong></td><td>FastAPI modular monolith and business rules.</td></tr>
+      <tr><td><strong>worker</strong></td><td>Barcode detection, splitting, identity hiding, OCR index, AI jobs.</td></tr>
+      <tr><td><strong>db</strong></td><td>PostgreSQL with versioned migrations.</td></tr>
+      <tr><td><strong>nginx</strong></td><td>Routing, static files, reverse proxy.</td></tr>
+      <tr><td><strong>storage</strong></td><td>Mounted volume for scripts and reports.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Environment Configuration</h2>
+  <ul>
+    <li>Database credentials and encryption key in environment variables.</li>
+    <li>File storage path configured centrally; debug disabled for demo mode.</li>
+    <li>Backup scripts for database and storage; synthetic demo dataset seeded for viva.</li>
+  </ul>
+
+  <div class="callout">
+    The full system runs locally with <span class="mono">docker compose up</span>. No paid cloud hosting
+    is required; the demo works fully offline on a laptop.
+  </div>
+</section>
+
+<!-- 24 SCREENS -->
+<section class="page" id="s24">
+  <div class="section-label">Section 24</div>
+  <h1 class="section-title">Screens and UI Views During Build</h1>
+  <div class="section-subtitle">What is visible at each stage of development and demo</div>
+
+  <h2>24.1 Admin / Coordinator Screens</h2>
+  <table>
+    <thead><tr><th style="width:26%;">Screen</th><th>What the User Sees / Does</th></tr></thead>
+    <tbody>
+      <tr><td>Dashboard</td><td>Total exams, scripts, pending/completed, exceptions, workload, deadline risk, recent activity.</td></tr>
+      <tr><td>Academic Setup</td><td>Departments, subjects, exams (category/session/program), faculty, students.</td></tr>
+      <tr><td>Question Paper Builder</td><td>Paper upload, section builder, question types, max marks, 0.5 step, MCQ options and answer key.</td></tr>
+      <tr><td>Barcode Management</td><td>Token generation, label print preview, encrypted mapping upload.</td></tr>
+      <tr><td>Scan Center</td><td>Upload batch, processing progress, valid/invalid scripts, exception queue, retry/release.</td></tr>
+      <tr><td>Schedule Management</td><td>Create schedules, assign faculty, set cycle and deadline, view progress.</td></tr>
+      <tr><td>Allocation</td><td>Eligible faculty, capacity, current load, recommended distribution, confirm/reassign.</td></tr>
+      <tr><td>All-Evaluations Console</td><td>Search, grid/table, filters, grouping, columns, status tabs, freeze banner, Freeze All Completed.</td></tr>
+      <tr><td>Review</td><td>Review queue, sampling rules, anomaly flags, approve/request correction.</td></tr>
+      <tr><td>Results</td><td>Freeze readiness checklist, decode approval, export CSV/PDF.</td></tr>
+      <tr><td>Analytics</td><td>Operational + academic charts, question analysis, evaluator distribution, deadline trends.</td></tr>
+      <tr><td>Audit Logs</td><td>Searchable trail: user, action, timestamp, reason, affected record.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>24.2 Faculty Screens</h2>
+  <table>
+    <thead><tr><th style="width:26%;">Screen</th><th>What the User Sees / Does</th></tr></thead>
+    <tbody>
+      <tr><td>My Schedules</td><td>Cards with subject, code, assigned/completed/pending, progress %, close time, Start/Continue.</td></tr>
+      <tr><td>All Evaluations</td><td>Search/filter/group; status; score; active time; close time; open evaluation.</td></tr>
+      <tr><td>Evaluation Workspace</td><td>Three-zone layout: document navigator, script viewer with annotations, scoring panel; header chips; toolbar toggles.</td></tr>
+      <tr><td>Completed</td><td>Read-only submitted/frozen evaluations with audit-safe summary.</td></tr>
+      <tr><td>Notifications</td><td>Allocation, deadline, correction request and workflow updates.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>24.3 Reviewer Screens</h2>
+  <table>
+    <thead><tr><th style="width:26%;">Screen</th><th>What the User Sees / Does</th></tr></thead>
+    <tbody>
+      <tr><td>Review Queue</td><td>Sampled, flagged and escalated evaluations with reasons.</td></tr>
+      <tr><td>Review Workspace</td><td>Script, evaluation detail, comparison panel, approve/request correction/reject.</td></tr>
+      <tr><td>Moderation / Revaluation</td><td>Dual-evaluation comparison and revaluation cycle management.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 25 TEAM -->
+<section class="page" id="s25">
+  <div class="section-label">Section 25</div>
+  <h1 class="section-title">Four-Member Ownership and Merge Plan</h1>
+  <div class="section-subtitle">Equal coding load, vertical ownership, contract-first integration</div>
+
+  <h2>25.1 Ownership Matrix</h2>
+  <table>
+    <thead><tr><th style="width:24%;">Member</th><th style="width:38%;">Primary Ownership</th><th>Secondary / Supporting</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>M1 — Team Lead, Backend Core and Security</strong></td>
+        <td>Auth/RBAC; academic setup; barcode tokens and encrypted mapping vault; results and audit; Docker schema foundation.</td>
+        <td>Freeze module APIs; API contract and repo setup; weekly integration merges (coordination offsets lighter secondary).</td>
+      </tr>
+      <tr>
+        <td><strong>M2 — Frontend and Evaluation Workspace</strong></td>
+        <td>All role UIs; three-zone workspace; PDF.js + fabric.js annotation; marks panel, templates; schedule cards; All-Evaluations console.</td>
+        <td>UI/UX consistency pass; notification views; demo visual polish.</td>
+      </tr>
+      <tr>
+        <td><strong>M3 — Scanning, Documents and AI</strong></td>
+        <td>Scanner worker: barcode detection, splitting, identity-page hiding, quality metrics, exception data; OCR indexing; AI services (vision, recommendations, assistant).</td>
+        <td>Scan Center UI integration with M2; AI documentation for report.</td>
+      </tr>
+      <tr>
+        <td><strong>M4 — Allocation, Review and Analytics + DevOps</strong></td>
+        <td>Allocation engine and schedules; review/moderation/revaluation module; analytics and report exports; CI, Docker Compose, integration tests.</td>
+        <td>Seed/demo dataset for viva; security test suite.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>25.2 Database Table Ownership</h2>
+  <table>
+    <thead><tr><th style="width:24%;">Member</th><th>Owned Tables</th></tr></thead>
+    <tbody>
+      <tr><td>M1</td><td>users, roles, departments, subjects, exams, question_papers, questions, barcode_tokens, protected_script_mapping, audit_logs</td></tr>
+      <tr><td>M2</td><td>(frontend) + comments, annotations, autosaves, notifications via API</td></tr>
+      <tr><td>M3</td><td>scan_batches, scripts, script_pages, page_events, barcode_events, ai_jobs, embeddings</td></tr>
+      <tr><td>M4</td><td>evaluation_schedules, allocations, faculty_capacity, evaluations, evaluation_marks, question_states, reviews, review_actions, revaluations, feedback_templates, analytics_reports</td></tr>
+    </tbody>
+  </table>
+
+  <h2>25.3 Why This Split Is Fair</h2>
+  <ul>
+    <li>Every member owns one heavy technical module and one lighter supporting duty.</li>
+    <li>Each owns a vertical slice (tables + APIs + UI), so individual contribution is provable via commits.</li>
+    <li>Team Lead coordination overhead is balanced by a smaller secondary module — not by skipping code.</li>
+    <li>Shared duties for all: unit tests, module documentation, weekly integration attendance, demo rehearsal.</li>
+  </ul>
+
+  <h2>25.4 Merge Sequence</h2>
+  <div class="flow-box">
+1. M1 publishes initial schema + auth API (Week 1-2, OpenAPI frozen).
+2. M2 builds app shell and role routing against the contract (mock data).
+3. M3 produces standalone scan pipeline exposing normalized results.
+4. M4 defines allocation/analytics interfaces, connects to backend model.
+5. First vertical slice integrated: login → exam setup → scan → allocate → evaluate.
+6. Review, results, analytics and AI layered onto the stable slice.
+7. Docker Compose creates one reproducible environment.
+8. Acceptance testing with synthetic exam dataset and fixed scanned scripts.
+  </div>
+
+  <div class="callout">
+    Golden rule: integrate by workflow, not by developer. Weekly integration sprints merge all branches
+    into develop and run the full flow, even with stubs — no last-week mega-merge.
+  </div>
+</section>
+
+<!-- 26 ROADMAP -->
+<section class="page" id="s26">
+  <div class="section-label">Section 26</div>
+  <h1 class="section-title">Development Roadmap</h1>
+  <div class="section-subtitle">Eight phases with exit conditions</div>
+
+  <table>
+    <thead><tr><th style="width:20%;">Phase</th><th style="width:42%;">Outcome</th><th>Exit Condition</th></tr></thead>
+    <tbody>
+      <tr><td>1. Foundation (W1-2)</td><td>Repository, architecture, DB, auth, frontend shell, OpenAPI contract frozen.</td><td>Users log in; role access enforced.</td></tr>
+      <tr><td>2. Academic Setup (W3)</td><td>Students, faculty, subjects, exams, question papers, marking scheme, barcodes.</td><td>Admin creates a complete exam configuration.</td></tr>
+      <tr><td>3. Scan Center (W4-5)</td><td>Batch upload, barcode recognition, splitting, hidden pages, exceptions, sealed storage.</td><td>A sample scanned batch becomes valid scripts.</td></tr>
+      <tr><td>4. Allocation (W6)</td><td>Rules, schedules, workload balancing, cycles, freeze controls.</td><td>Scripts securely assigned to faculty schedules.</td></tr>
+      <tr><td>5. Evaluation (W7-9)</td><td>Reference-aligned workspace: marks, flags, templates, annotations, autosave, submit.</td><td>Faculty completes and submits a script anonymously.</td></tr>
+      <tr><td>6. Review + Results (W10-11)</td><td>Review queue, moderation, revaluation, freeze, finalized results.</td><td>Full post-evaluation lifecycle works.</td></tr>
+      <tr><td>7. Analytics + AI (W12)</td><td>Dashboards, anomaly flags, assistant, operational recommendations.</td><td>Admin receives actionable, traceable insights.</td></tr>
+      <tr><td>8. Hardening (W13-14)</td><td>Security, performance, tests, Docker, documentation, demo dataset, rehearsal.</td><td>Team demonstrates the entire platform reproducibly.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Demo Script (Viva Walkthrough)</h2>
+  <div class="flow-box">
+Admin creates exam → question paper with sections → barcode labels generated
+→ mapping uploaded encrypted → scanned batch uploaded → scripts split,
+identity pages hidden, exceptions shown → scripts allocated into schedules
+→ faculty evaluates two scripts live (flags, templates, annotations, overlay)
+→ console shows live progress → freeze all completed → reviewer approves
+→ results decoded and exported → analytics dashboard shown → audit trail shown
+  </div>
+</section>
+
+<!-- 27 DEFINITION OF DONE -->
+<section class="page" id="s27">
+  <div class="section-label">Section 27</div>
+  <h1 class="section-title">Definition of Done</h1>
+  <div class="section-subtitle">Final acceptance checklist</div>
+
+  <h2>27.1 Must Work End-to-End</h2>
+  <ul>
+    <li>Admin creates an examination and marking scheme.</li>
+    <li>Student records imported; anonymous Script IDs generated.</li>
+    <li>Barcode/QR labels generated and attached to scripts.</li>
+    <li>A scanned PDF batch is processed into individual scripts.</li>
+    <li>Invalid or ambiguous documents appear in the exception queue.</li>
+    <li>Valid scripts are allocated to eligible faculty schedules.</li>
+    <li>Faculty sees only allocated anonymous scripts.</li>
+    <li>Faculty navigates pages, annotates, comments, flags, and enters marks.</li>
+    <li>Marks are validated, autosaved and totaled on the server.</li>
+    <li>Submitted work enters review/freeze states and cannot be silently altered.</li>
+    <li>Admin monitors progress and workload; reviewer approves or returns work.</li>
+    <li>Approved marks feed results and analytics after freeze.</li>
+    <li>Revaluation creates a controlled new evaluation cycle.</li>
+    <li>Every identity, assignment and mark change is traceable through audit events.</li>
+    <li>Whole platform runs with one command via Docker Compose.</li>
+  </ul>
+
+  <h2>27.2 Advanced Differentiators (visible in demo/report)</h2>
+  <ul>
+    <li>AI workload recommendation and anomaly detection (advisory).</li>
+    <li>OCR and intelligent indexing.</li>
+    <li>SHA-256 integrity sealing demonstration.</li>
+    <li>Deadline prediction and exception prioritization.</li>
+    <li>Question difficulty and evaluator consistency analytics.</li>
+    <li>Optional RAG-based administrative assistant with citations.</li>
+  </ul>
+
+  <div class="callout">
+    Recommended boundary: build the deterministic workflow first. Add AI on top of stable script,
+    evaluation and analytics APIs so the AI layer remains replaceable.
+  </div>
+</section>
+
+<!-- 28 FUTURE SCOPE -->
+<section class="page" id="s28">
+  <div class="section-label">Section 28</div>
+  <h1 class="section-title">Advanced and Future Scope</h1>
+  <div class="section-subtitle">Enterprise features reserved for v2+ — documented, not built in v1</div>
+
+  <table>
+    <thead><tr><th style="width:30%;">Feature</th><th>Description</th><th style="width:20%;">Classification</th></tr></thead>
+    <tbody>
+      <tr><td>OBE CO-PO Attainment</td><td>Map questions to Course/Program Outcomes; compute direct attainment percentages against thresholds (NBA/NAAC style).</td><td><span class="badge purple">Future</span></td></tr>
+      <tr><td>Bloom's Taxonomy Mapping</td><td>Tag questions by cognitive level; cohort performance curves per level.</td><td><span class="badge purple">Future</span></td></tr>
+      <tr><td>Item Analysis (IRT)</td><td>Difficulty index (p = mean/max) and discrimination index to flag defective questions.</td><td><span class="badge purple">Future</span></td></tr>
+      <tr><td>Evaluator Leniency Normalization</td><td>Z-score normalization across evaluators to detect harshness/inflation.</td><td><span class="badge purple">Future</span></td></tr>
+      <tr><td>Dual-Blind Default Valuation</td><td>Two independent evaluators per script with 15% delta auto-escalation as default policy for high-stakes exams.</td><td><span class="badge amber">Optional cycle</span></td></tr>
+      <tr><td>Best-of-Choice Computation</td><td>For "answer any 5 of 8", auto-total the highest-scoring attempts.</td><td><span class="badge purple">Future</span></td></tr>
+      <tr><td>Pre-signed Streaming URLs</td><td>Short-lived signed URLs for scaled PDF delivery.</td><td><span class="badge purple">Future</span></td></tr>
+      <tr><td>Student Scorecard Portal</td><td>Read-only student view of published results.</td><td><span class="badge purple">Future</span></td></tr>
+      <tr><td>Email Notifications</td><td>Free SMTP notifications for deadlines and results.</td><td><span class="badge amber">Optional</span></td></tr>
+      <tr><td>Native Mobile App</td><td>React Native/Flutter port of faculty workspace.</td><td><span class="badge purple">Future</span></td></tr>
+      <tr><td>Multi-Institution SaaS</td><td>Multi-tenant architecture path.</td><td><span class="badge purple">Future</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    These items strengthen the report's "future enhancements" chapter and the viva discussion,
+    while protecting the semester build from scope creep.
+  </div>
+</section>
+
+<!-- 29 NO PAID -->
+<section class="page" id="s29">
+  <div class="section-label">Section 29</div>
+  <h1 class="section-title">No Paid Component Policy</h1>
+  <div class="section-subtitle">Binding constraint for every implementation decision</div>
+
+  <table>
+    <thead><tr><th style="width:22%;">Category</th><th>Allowed</th><th>Not Allowed</th></tr></thead>
+    <tbody>
+      <tr><td>OCR</td><td>Tesseract OCR (administrative indexing only).</td><td>Paid cloud OCR APIs.</td></tr>
+      <tr><td>Barcode</td><td>python-barcode, qrcode, OpenCV, pyzbar.</td><td>Licensed commercial barcode SDKs.</td></tr>
+      <tr><td>PDF</td><td>PDF.js, fabric.js, pypdf, pdf2image, Pillow.</td><td>Paid PDF rendering/annotation SDKs.</td></tr>
+      <tr><td>Hosting</td><td>Local machine or institutional server via Docker.</td><td>Paid cloud subscriptions for core functionality.</td></tr>
+      <tr><td>Database</td><td>PostgreSQL.</td><td>Paid managed database plans.</td></tr>
+      <tr><td>Frontend UI</td><td>shadcn/ui, Tailwind, ECharts/Recharts.</td><td>Paid premium UI kits.</td></tr>
+      <tr><td>Analytics</td><td>pandas, scikit-learn, self-built dashboards.</td><td>Paid analytics SaaS.</td></tr>
+      <tr><td>AI Assistance</td><td>Local open-source models or rule-based help.</td><td>Gemini, paid LLMs, cloud vision APIs, free-tier API dependence.</td></tr>
+      <tr><td>Notifications</td><td>In-app notifications; optional institutional SMTP.</td><td>Paid SMS/WhatsApp gateways.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout success">
+    Total cost to build, run and demo this platform end-to-end: zero. The architecture matches and exceeds
+    the university's reference Evaluator App while adding scanning, review governance, sealing, analytics
+    and full auditability — all on free and open-source foundations.
+  </div>
+
+  <div class="footer-note">
+    Digital Examination Evaluation Platform — Unified Master Plan v3.0. Consolidated from the Project Plan (MD),
+    AutoGradEx Architecture, Reference-Aligned Blueprint v2.0, and Benchmark Plan v1.1.
+  </div>
+</section>
+
+</body>
+</html>
